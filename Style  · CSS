@@ -1,0 +1,44 @@
+:root{--ink:#0f1a2b;--slate:#18253a;--line:#2b3b55;--text:#e9e5da;--dim:#9fb0c6;--amber:#e3a63c;--crimson:#c2394a;--steel:#6f8fb8}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;color:var(--text);font:18px/1.65 Georgia,"Iowan Old Style",Palatino,serif;background:radial-gradient(1200px 500px at 70% -10%,#1d2f4d,transparent),var(--ink);min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+#top{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.7rem 1.2rem;border-bottom:1px solid var(--line);background:rgba(15,26,43,.94);position:sticky;top:0;z-index:5}
+.brand{font-size:1.5rem;letter-spacing:.14em;font-weight:700;color:var(--amber)}
+nav button{background:none;border:1px solid var(--line);padding:.25rem .7rem;border-radius:3px;margin-left:.4rem;color:var(--dim);font-size:.85rem}
+nav button:hover{border-color:var(--amber);color:var(--text)}
+#hud{display:flex;gap:1rem;flex-wrap:wrap;font:.78rem/1.2 system-ui,sans-serif;color:var(--dim)}
+.m{min-width:92px}.m b{color:var(--text);font-weight:600}
+.m i{display:block;height:5px;background:var(--line);margin-top:3px}
+.m i u{display:block;height:100%;background:var(--steel);transition:width .6s}
+.m.lo i u{background:var(--crimson)}.m.hi i u{background:var(--amber)}
+.pc b{color:var(--amber)}
+#bar{height:3px;background:var(--line)}#barFill{display:block;height:100%;width:0;background:var(--amber);transition:width .5s}
+#app{max-width:760px;margin:0 auto;padding:2.2rem 1.2rem 4rem;opacity:0}
+#app.in{opacity:1;transition:opacity .45s}
+h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.05;margin:.2em 0 .3em;letter-spacing:.02em}
+h2{font-size:1.6rem;margin:.2em 0}
+.tag{font:.8rem system-ui,sans-serif;color:var(--amber);border:1px solid var(--amber);padding:.1rem .5rem;border-radius:2px;display:inline-block}
+.cable{border-left:4px solid var(--amber);padding:.2rem 0 .2rem 1.1rem;margin:1.2rem 0;max-width:68ch}
+.note{border-left:4px solid var(--steel);background:var(--slate);padding:.8rem 1rem;margin:1.2rem 0;font-size:.95rem;color:var(--dim)}
+.alert{border-left-color:var(--crimson);color:var(--text)}
+.opt{display:block;width:100%;text-align:left;background:var(--slate);border:1px solid var(--line);padding:.9rem 1.1rem;margin:.7rem 0;border-radius:3px}
+.opt:hover:not(:disabled){border-color:var(--amber)}
+.opt:disabled{opacity:.45;cursor:not-allowed}
+.opt small{display:block;color:var(--dim);font:.78rem system-ui,sans-serif;margin-top:.2rem}
+.go{background:var(--amber);color:#1a1405;border:0;padding:.7rem 1.6rem;border-radius:3px;font-weight:700;margin:1rem .6rem 0 0}
+.go.alt{background:none;color:var(--text);border:1px solid var(--line)}
+.roles{display:grid;gap:.8rem}
+.lvl{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.lock{color:var(--dim);font:.8rem system-ui,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1rem 0}
+td,th{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--slate)}
+#log{position:fixed;right:0;top:0;bottom:0;width:min(380px,92vw);background:var(--slate);border-left:1px solid var(--line);padding:1rem 1.2rem;overflow:auto;z-index:9;font-size:.9rem}
+#log[hidden]{display:none}
+@media (max-width:640px){body{font-size:17px}#hud{gap:.6rem}.m{min-width:70px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+select{font:inherit;background:var(--ink);color:var(--text);border:1px solid var(--line);padding:.35rem;margin-top:.6rem;width:100%;max-width:340px;border-radius:3px}
+code{display:block;font:1.05rem/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:var(--ink);border:1px solid var(--line);padding:.5rem .7rem;margin:.6rem 0;user-select:all}
+textarea{width:100%;min-height:9rem;font:.95rem ui-monospace,Menlo,Consolas,monospace;background:var(--slate);color:var(--text);border:1px solid var(--line);padding:.6rem;border-radius:3px}
