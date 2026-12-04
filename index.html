@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bedrock: a political simulation</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="top">
+  <span class="brand">Bedrock</span>
+  <div id="hud" aria-live="polite"></div>
+  <nav><button id="logBtn" type="button">Decision log</button><button id="homeBtn" type="button">Levels</button></nav>
+</header>
+<div id="bar"><i id="barFill"></i></div>
+<main id="app" tabindex="-1"></main>
+<aside id="log" hidden><h2>Decision log</h2><ol id="logList"></ol></aside>
+<script src="js/engine.js"></script>
+</body>
+</html>
