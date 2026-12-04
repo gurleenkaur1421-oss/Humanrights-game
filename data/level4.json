@@ -1,0 +1,1650 @@
+{
+  "title": "The Evidence Files",
+  "pc": 4,
+  "intro": "Uyghurs and Xinjiang. This level is about deciding what you can claim, and how confidently. Facts here are contested, formal enforcement routes are few, and China holds a Security Council veto. A hidden Source Credibility meter tracks how accurately you cite evidence, and is revealed at the end. The Chinese government's account is always shown in its own terms, attributed, beside the findings of independent bodies. This game separates criticism of a government from judgements about any people. Roles are types, not real individuals, and no one plays a security official. Content note: this level discusses detention, forced labour, coercive birth control and family separation, without graphic detail. You can skip any scene. Facts are accurate as of 2 December 2026.",
+  "indicators": [
+    {
+      "k": "PI",
+      "n": "Political Influence"
+    },
+    {
+      "k": "PS",
+      "n": "Public Support"
+    },
+    {
+      "k": "IL",
+      "n": "International Legitimacy"
+    },
+    {
+      "k": "RP",
+      "n": "Rights Protection"
+    },
+    {
+      "k": "ES",
+      "n": "Economic Stability"
+    },
+    {
+      "k": "DR",
+      "n": "Diplomatic Relations"
+    },
+    {
+      "k": "JA",
+      "n": "Justice and Accountability"
+    },
+    {
+      "k": "SC",
+      "n": "Source Credibility",
+      "hidden": true
+    }
+  ],
+  "roles": [
+    {
+      "id": "un",
+      "name": "UN human rights officer",
+      "desc": "You monitor and report. You can assess, but you cannot enforce.",
+      "goals": [
+        "RP",
+        "JA"
+      ]
+    },
+    {
+      "id": "del",
+      "name": "Human Rights Council delegate of a developing state",
+      "desc": "Your state has significant trade ties to China. You hold a vote and feel the pressure on all sides.",
+      "goals": [
+        "DR",
+        "PI"
+      ]
+    },
+    {
+      "id": "eu",
+      "name": "European diplomat",
+      "desc": "You work on trade measures and coalition-building. Your partners have different interests.",
+      "goals": [
+        "DR",
+        "IL"
+      ]
+    },
+    {
+      "id": "trade",
+      "name": "Trade-enforcement official",
+      "desc": "You run an import-ban regime. You need evidence that holds up, and you answer to trade partners.",
+      "goals": [
+        "JA",
+        "ES"
+      ]
+    },
+    {
+      "id": "aud",
+      "name": "Supply-chain auditor",
+      "desc": "You audit suppliers for a multinational. Reliable access inside the region is very hard to obtain.",
+      "goals": [
+        "ES",
+        "JA"
+      ]
+    },
+    {
+      "id": "jrn",
+      "name": "Investigative journalist",
+      "desc": "You investigate and publish. You need corroboration and must protect your sources.",
+      "goals": [
+        "IL",
+        "RP"
+      ]
+    },
+    {
+      "id": "rs",
+      "name": "Remote-sensing researcher",
+      "desc": "You analyse satellite imagery and documents. You can see structures, but not what happens inside them.",
+      "goals": [
+        "JA",
+        "IL"
+      ]
+    },
+    {
+      "id": "adv",
+      "name": "Uyghur diaspora advocate",
+      "desc": "You speak for your community abroad. You weigh testimony against risks to family at home.",
+      "goals": [
+        "RP",
+        "PS"
+      ]
+    },
+    {
+      "id": "law",
+      "name": "Universal-jurisdiction lawyer",
+      "desc": "You build a case in a foreign court. It is slow, and arrests depend on where officials travel.",
+      "goals": [
+        "JA",
+        "PI"
+      ]
+    },
+    {
+      "id": "host",
+      "name": "Official of a neighbouring host or transit state",
+      "desc": "You decide how your state treats people who arrive and how it answers bilateral pressure.",
+      "goals": [
+        "DR",
+        "RP"
+      ]
+    }
+  ],
+  "collapse": [
+    {
+      "id": "cred",
+      "title": "Credibility collapse",
+      "text": "Your case has been discredited, which helps those who deny the abuses.",
+      "ind": {
+        "SC": "<=25"
+      },
+      "effects": {
+        "IL": -15,
+        "JA": -10
+      }
+    },
+    {
+      "id": "comp",
+      "title": "Complicity exposure",
+      "text": "Profit and abuses have been publicly connected. Your reputation and your public support pay.",
+      "ind": {
+        "ES": ">=80",
+        "RP": "<=25"
+      },
+      "effects": {
+        "IL": -15,
+        "PS": -10
+      }
+    },
+    {
+      "id": "back",
+      "title": "Backlash spiral",
+      "text": "Loud accountability with a crumbling economic base costs you partners and influence.",
+      "ind": {
+        "JA": ">=80",
+        "ES": "<=25"
+      },
+      "effects": {
+        "DR": -15,
+        "PI": -10
+      }
+    },
+    {
+      "id": "low",
+      "title": "A pattern of weak sourcing",
+      "text": "Several decisions rested on claims you could not support. Partners start to discount what you say.",
+      "count": {
+        "of": [
+          "overstated",
+          "stay_quiet",
+          "term_genocide",
+          "enforce_relaxed"
+        ],
+        "min": 3
+      },
+      "effects": {
+        "IL": -10
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "tag": "Real",
+      "title": "The region",
+      "text": "Xinjiang is in China's far west. Uyghurs are a Turkic, mostly Muslim minority. The Chinese government points to violent attacks in earlier years and to its 2015 counter-terrorism law as the basis for its security measures. Critics say that from about 2017 these measures expanded into mass detention and wider controls on religion, culture and movement."
+    },
+    {
+      "id": "s2",
+      "tag": "Source lab 1",
+      "title": "Two accounts",
+      "text": "Source Brief A (Chinese government): the facilities are vocational education and training centres for counter-extremism and skills, and labour programmes are voluntary and aimed at poverty reduction. The government rejects the claims of genocide and forced labour, calls them slander, and says its measures follow the law. It has said the region's door is open to UN scrutiny.<br><br>Source Brief B (UN, NGOs, researchers, leaked material): large-scale arbitrary detention; credible reports of torture and ill-treatment; coercive family-planning practices; restrictions on religion and culture; and employment programmes that may involve coercion.",
+      "lab": {
+        "intro": "Label each claim by how well the evidence supports it. Documented: multiple independent sources. Credible: strong but limited sourcing. Contested: credible sources disagree. Disputed: one side's claim without independent support.",
+        "claims": [
+          {
+            "t": "The UN human rights office concluded in 2022 that arbitrary detention in Xinjiang may constitute crimes against humanity.",
+            "a": "Documented",
+            "why": "The assessment exists and says this, in careful language."
+          },
+          {
+            "t": "The Chinese government says the facilities were vocational education and training centres.",
+            "a": "Documented",
+            "why": "This is its stated position. Whether the description is accurate is a separate question."
+          },
+          {
+            "t": "Satellite imagery shows large facilities built in Xinjiang.",
+            "a": "Credible",
+            "why": "Several independent analysts report this, though imagery cannot show what happens inside."
+          },
+          {
+            "t": "More than one million people were detained at the same time.",
+            "a": "Contested",
+            "why": "Estimates vary, independent counts are hard to obtain, and the government rejects them."
+          },
+          {
+            "t": "All workers in Xinjiang labour transfer programmes chose their jobs freely.",
+            "a": "Disputed",
+            "why": "This is the government's claim. Independent reports describe coercion, and there is no independent verification."
+          },
+          {
+            "t": "No international court has ruled on whether genocide occurred in Xinjiang.",
+            "a": "Documented",
+            "why": "True as of December 2026."
+          },
+          {
+            "t": "The United States government determined in January 2021 that genocide was occurring.",
+            "a": "Documented",
+            "why": "The determination was made and the next administration endorsed it. It is a political determination, not a court ruling."
+          },
+          {
+            "t": "A viral video with no date or location proves mass transfers of detainees.",
+            "a": "Disputed",
+            "why": "Without date, location and provenance it cannot support the claim."
+          },
+          {
+            "t": "Independent, unrestricted access to Xinjiang has been difficult for outside investigators to obtain.",
+            "a": "Credible",
+            "why": "Several sources report this, while the government says its door is open."
+          },
+          {
+            "t": "Coercive family-planning practices occurred in Xinjiang.",
+            "a": "Credible",
+            "why": "Reported by credible bodies, and denied by the government."
+          }
+        ],
+        "tiers": [
+          {
+            "min": 8,
+            "effects": {
+              "SC": 5
+            },
+            "text": "Strong sorting."
+          },
+          {
+            "min": 5,
+            "effects": {},
+            "text": "Mostly sound."
+          },
+          {
+            "min": 0,
+            "effects": {
+              "SC": -5
+            },
+            "text": "Several claims were mislabelled. In public, that would cost you credibility."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "tag": "Decision 1: the UN assessment",
+      "title": "The UN assessment",
+      "text": "On 31 August 2022 the UN human rights office published an assessment concluding that serious human rights violations had occurred in the context of counter-terrorism and counter-extremism policies, and that the extent of arbitrary and discriminatory detention may constitute international crimes, in particular crimes against humanity. It did not use the word genocide. China rejected the assessment. The phrase may constitute signals a legal assessment that still needs a court or tribunal to decide.",
+      "choices": [
+        {
+          "text": "State it precisely (may constitute crimes against humanity) and name the source.",
+          "effects": {
+            "SC": 10,
+            "IL": 5,
+            "PS": -5
+          },
+          "flags": [
+            "precise_citation"
+          ],
+          "result": "Your claim is exactly as strong as the evidence. It is also less dramatic.",
+          "byRole": {
+            "un": "Describe your finding precisely: it may constitute crimes against humanity.",
+            "del": "Cite the assessment precisely, with its source.",
+            "eu": "Cite the finding precisely and name the source.",
+            "trade": "Cite the assessment exactly in your risk analysis.",
+            "aud": "Cite the finding exactly in client briefings.",
+            "jrn": "Quote the assessment exactly and name it.",
+            "rs": "Cite the assessment precisely alongside your imagery.",
+            "adv": "Cite the assessment exactly, and say what it does not say.",
+            "law": "Cite the finding precisely in your filings.",
+            "host": "Cite the assessment exactly when your government is asked."
+          }
+        },
+        {
+          "text": "Upgrade it: say the UN has found crimes against humanity.",
+          "effects": {
+            "PS": 10,
+            "SC": -10,
+            "IL": -5
+          },
+          "flags": [
+            "overstated"
+          ],
+          "result": "The line travels well. Anyone who reads the original will see the gap.",
+          "byRole": {
+            "un": "Let the stronger description stand uncorrected.",
+            "del": "Say the UN has found crimes against humanity.",
+            "eu": "Say the UN has found crimes against humanity.",
+            "trade": "Treat the assessment as proof in your enforcement notes.",
+            "aud": "Tell clients the UN has found crimes against humanity.",
+            "jrn": "Headline it as a UN finding of crimes against humanity.",
+            "rs": "Describe your imagery as proving crimes against humanity.",
+            "adv": "Say publicly that the UN found crimes against humanity.",
+            "law": "Describe the assessment as a finding of crimes against humanity.",
+            "host": "Say the UN found crimes against humanity, to justify your policy."
+          }
+        },
+        {
+          "text": "Avoid citing it, to keep options open with partners.",
+          "effects": {
+            "DR": 5,
+            "JA": -5
+          },
+          "result": "Your partners are comfortable. The record has one less citation.",
+          "byRole": {
+            "un": "Say little beyond the report itself.",
+            "del": "Avoid citing it, to keep options open.",
+            "eu": "Avoid citing it, to keep partners comfortable.",
+            "trade": "Leave it out of your enforcement reasoning.",
+            "aud": "Leave it out of client briefings.",
+            "jrn": "Leave it out of your story.",
+            "rs": "Do not tie your imagery to it.",
+            "adv": "Hold back from citing it, to avoid dividing supporters.",
+            "law": "Leave it out of your filings.",
+            "host": "Avoid citing it, to keep relations steady."
+          }
+        }
+      ],
+      "view": {
+        "un": "This is your report. You are accountable for every word, including the careful ones.",
+        "del": "Your delegation will be asked how your government read it. Your answer will be noted.",
+        "eu": "You can cite it. Your partners will check whether you cite it accurately.",
+        "trade": "It informs your risk analysis. It is not legal proof, and you need proof.",
+        "aud": "It sets expectations for your clients. It cannot tell you what is in a specific factory.",
+        "jrn": "You can quote it, and you should quote it accurately. Readers will check.",
+        "rs": "Your imagery supports parts of it. You cannot show what happens inside buildings.",
+        "adv": "It confirms much of what your community has said. Its careful wording may feel too weak.",
+        "law": "It may help your case. A court will want primary evidence.",
+        "host": "Your government will be asked about the assessment. Your answer shapes how it treats arrivals."
+      }
+    },
+    {
+      "id": "s4",
+      "tag": "Decision 2: the vote",
+      "title": "The vote",
+      "text": "Several states asked the Human Rights Council to hold a debate on the assessment. On 6 October 2022 the proposal was rejected: 17 in favour, 19 against and 11 abstentions. Commentators noted that this was only the second time in the Council's history that such a motion failed.",
+      "choices": [
+        {
+          "text": "Support a debate, despite trade exposure.",
+          "effects": {
+            "JA": 10,
+            "DR": -15,
+            "ES": -10
+          },
+          "flags": [
+            "voted_debate"
+          ],
+          "result": "You vote for scrutiny and absorb the consequences.",
+          "byRole": {
+            "un": "Brief the Council and urge a debate.",
+            "del": "Vote for a debate, despite trade exposure.",
+            "eu": "Lobby hard for a debate.",
+            "trade": "Support a debate, despite the trade cost.",
+            "aud": "Support a debate and warn clients about the risk.",
+            "jrn": "Report openly on why a debate is needed.",
+            "rs": "Publish your evidence ahead of the vote.",
+            "adv": "Press every delegation to support a debate.",
+            "law": "Argue that a debate would help national cases.",
+            "host": "Back a debate, despite the pressure on you."
+          }
+        },
+        {
+          "text": "Abstain.",
+          "effects": {
+            "DR": 5,
+            "JA": -5,
+            "IL": -5
+          },
+          "flags": [
+            "abstained"
+          ],
+          "result": "You keep your options open and say nothing in public.",
+          "byRole": {
+            "un": "Report neutrally and take no position.",
+            "del": "Abstain.",
+            "eu": "Accept abstentions as the realistic outcome.",
+            "trade": "Take no position and keep trade channels open.",
+            "aud": "Take no public position.",
+            "jrn": "Report neutrally on the abstentions.",
+            "rs": "Stay out of the politics.",
+            "adv": "Accept abstentions as better than a no.",
+            "law": "Stay out of the vote.",
+            "host": "Abstain."
+          }
+        },
+        {
+          "text": "Vote against, citing non-interference and the principle of country-specific scrutiny.",
+          "effects": {
+            "DR": 10,
+            "ES": 5,
+            "JA": -15,
+            "IL": -10
+          },
+          "flags": [
+            "voted_against"
+          ],
+          "result": "You protect a relationship and a principle, and you are counted.",
+          "byRole": {
+            "un": "Stop pressing for scrutiny on this issue.",
+            "del": "Vote against, citing non-interference and country-specific scrutiny.",
+            "eu": "Stop pressing for scrutiny in this forum.",
+            "trade": "Back the vote against, to protect trade.",
+            "aud": "Stop pressing for scrutiny, to protect client relations.",
+            "jrn": "Report the vote as the end of the matter.",
+            "rs": "Stop publishing and wait.",
+            "adv": "Give up on this forum and walk away.",
+            "law": "Give up on international bodies and rely on national courts only.",
+            "host": "Support the vote against, to protect relations with your neighbour."
+          }
+        }
+      ],
+      "view": {
+        "un": "You do not vote. You can brief the Council on the report.",
+        "del": "You hold the vote. Whatever you choose, someone will be disappointed.",
+        "eu": "You lobby for each vote and learn who is wavering and why.",
+        "trade": "Council politics decides your room for manoeuvre on trade measures.",
+        "aud": "A debate would raise client concern. The vote does not change what you can verify.",
+        "jrn": "The close result is your story. You must explain why states voted as they did.",
+        "rs": "You cannot influence the vote. You can make the evidence harder to ignore.",
+        "adv": "You watch your community's case rejected by a narrow margin. It is a hard day.",
+        "law": "A rejected debate shows that international bodies will not do the work. National courts matter more.",
+        "host": "You are watching a vote on a matter that affects your own treatment of arrivals."
+      }
+    },
+    {
+      "id": "s5",
+      "tag": "Decision 3: access",
+      "title": "Access",
+      "text": "China has said the door to Xinjiang is open, and negotiations over access took place for years. A High Commissioner's visit in 2022 was criticised by rights groups as falling short of addressing the allegations. Independent, unrestricted access has been difficult to obtain.",
+      "choices": [
+        {
+          "text": "Accept limited access to keep dialogue open.",
+          "effects": {
+            "DR": 10,
+            "SC": -5
+          },
+          "result": "You are in the room. What you can see is limited.",
+          "byRole": {
+            "un": "Accept limited access to keep dialogue open.",
+            "del": "Support accepting limited access.",
+            "eu": "Back accepting limited access to keep dialogue open.",
+            "trade": "Accept limited access and rely on what it shows.",
+            "aud": "Accept limited access for audits.",
+            "jrn": "Accept an escorted visit.",
+            "rs": "Use whatever limited access allows.",
+            "adv": "Accept limited access, though it is escorted.",
+            "law": "Accept limited access for evidence-gathering.",
+            "host": "Support a limited visit."
+          }
+        },
+        {
+          "text": "Insist on unrestricted access as a precondition.",
+          "effects": {
+            "SC": 5,
+            "DR": -10
+          },
+          "result": "Your standard is clear and the door stays closed.",
+          "byRole": {
+            "un": "Insist on unrestricted access as a precondition.",
+            "del": "Back insistence on unrestricted access.",
+            "eu": "Insist on unrestricted access before engaging.",
+            "trade": "Insist on independent verification.",
+            "aud": "Insist on unescorted, independent audits.",
+            "jrn": "Refuse escorted access.",
+            "rs": "Refuse to rely on escorted visits.",
+            "adv": "Insist on unrestricted, independent access.",
+            "law": "Insist on independent access for investigators.",
+            "host": "Back unrestricted access as the standard."
+          }
+        },
+        {
+          "text": "Rely on remote evidence: satellite imagery, documents and interviews abroad.",
+          "cost": 1,
+          "effects": {
+            "SC": 10,
+            "PI": -5
+          },
+          "flags": [
+            "remote_evidence"
+          ],
+          "result": "The record you build is solid, though it cannot show everything.",
+          "byRole": {
+            "un": "Rely on remote evidence: imagery, documents and interviews abroad.",
+            "del": "Back reliance on remote evidence.",
+            "eu": "Fund remote evidence-gathering.",
+            "trade": "Rely on remote evidence for enforcement.",
+            "aud": "Rely on remote evidence and supplier documents.",
+            "jrn": "Rely on documents, imagery and interviews abroad.",
+            "rs": "Build the case from imagery and documents.",
+            "adv": "Share testimony and documents from abroad.",
+            "law": "Build the case from remote evidence and witnesses abroad.",
+            "host": "Allow interviews with new arrivals to support remote evidence."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "tag": "Decision 4: the ICC door",
+      "title": "The ICC door",
+      "text": "In December 2020 the ICC Prosecutor's office declined to open an investigation after a complaint by Uyghur groups, because most of the alleged conduct took place in China, which is not an ICC member. Separate claims of deportations from Tajikistan and Cambodia, which are members, were found insufficient at that time. Lawyers later submitted more evidence.",
+      "choices": [
+        {
+          "text": "Support new submissions on the host-state route.",
+          "cost": 1,
+          "effects": {
+            "JA": 5
+          },
+          "flags": [
+            "icc_submissions"
+          ],
+          "result": "The file stays open. Progress depends on evidence and on the Prosecutor.",
+          "byRole": {
+            "un": "Support new submissions on the host-state route.",
+            "del": "Back new ICC submissions on the host-state route.",
+            "eu": "Fund new submissions on the host-state route.",
+            "trade": "Back new submissions on the host-state route.",
+            "aud": "Share supplier findings that may help new submissions.",
+            "jrn": "Support new submissions with your reporting.",
+            "rs": "Provide imagery for new ICC submissions.",
+            "adv": "Give testimony for new ICC submissions.",
+            "law": "Prepare new ICC submissions on the host-state route.",
+            "host": "Cooperate with new ICC submissions that concern your territory."
+          }
+        },
+        {
+          "text": "Drop the ICC route as unrealistic.",
+          "effects": {
+            "PI": 5,
+            "JA": -10
+          },
+          "result": "You free up effort and close a door.",
+          "byRole": {
+            "un": "Accept that the ICC route is closed.",
+            "del": "Drop the ICC route as unrealistic.",
+            "eu": "Drop the ICC route as unrealistic.",
+            "trade": "Drop the ICC route and focus on trade law.",
+            "aud": "Leave the ICC route to others.",
+            "jrn": "Report that the ICC route is closed.",
+            "rs": "Move your effort to other forums.",
+            "adv": "Accept that the ICC route is closed, and look elsewhere.",
+            "law": "Drop the ICC route and focus on national courts.",
+            "host": "Leave the ICC route alone."
+          }
+        },
+        {
+          "text": "Press for a Security Council referral.",
+          "effects": {
+            "IL": 5,
+            "DR": -5
+          },
+          "flags": [
+            "unsc_pressure"
+          ],
+          "result": "It will fail: a permanent member can veto a referral about itself.",
+          "byRole": {
+            "un": "Support a Security Council referral.",
+            "del": "Back a Council referral, knowing it will be vetoed.",
+            "eu": "Press for a Security Council referral.",
+            "trade": "Support a Council referral as a political signal.",
+            "aud": "Support a referral as a political signal.",
+            "jrn": "Report on the call for a Council referral.",
+            "rs": "Back a referral and offer your imagery.",
+            "adv": "Call publicly for a Security Council referral.",
+            "law": "Support a referral alongside your case.",
+            "host": "Back a Security Council referral."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "tag": "Decision 5: the wall",
+      "title": "The wall",
+      "text": "China is a permanent member of the Security Council. The Council cannot act against its wishes, and a referral to the ICC would also be vetoed. No court or UN body can currently compel China to change policy. Where do you put your limited resources?",
+      "choices": [
+        {
+          "text": "Markets and trade law.",
+          "effects": {
+            "ES": -5,
+            "JA": 10
+          },
+          "flags": [
+            "markets_track"
+          ],
+          "result": "You work through import rules and corporate duties.",
+          "byRole": {
+            "un": "Support market and trade-law measures.",
+            "del": "Back trade measures, mindful of your exposure.",
+            "eu": "Put your effort into trade measures.",
+            "trade": "Put your effort into import enforcement.",
+            "aud": "Put your effort into supply-chain verification.",
+            "jrn": "Investigate supply chains and companies.",
+            "rs": "Map supply chains from imagery and records.",
+            "adv": "Press companies and governments on supply chains.",
+            "law": "Support trade measures alongside your case.",
+            "host": "Support trade measures, accepting the pressure on you."
+          }
+        },
+        {
+          "text": "National courts and universal jurisdiction.",
+          "effects": {
+            "JA": 10,
+            "PI": -5
+          },
+          "flags": [
+            "courts_track"
+          ],
+          "result": "You build slow cases in foreign courts.",
+          "byRole": {
+            "un": "Support national courts and universal jurisdiction.",
+            "del": "Back national courts and universal jurisdiction.",
+            "eu": "Support national courts and universal jurisdiction.",
+            "trade": "Support national courts as a complement to import rules.",
+            "aud": "Share findings with national prosecutors.",
+            "jrn": "Support national court cases with your reporting.",
+            "rs": "Supply evidence to national courts.",
+            "adv": "Support national court cases with testimony.",
+            "law": "Put your effort into national courts and universal jurisdiction.",
+            "host": "Support national court cases without taking sides."
+          }
+        },
+        {
+          "text": "Documentation and the public record.",
+          "effects": {
+            "SC": 10,
+            "JA": 5
+          },
+          "flags": [
+            "record_track"
+          ],
+          "result": "You build the evidence base that every other route will need.",
+          "byRole": {
+            "un": "Put your effort into documentation and the public record.",
+            "del": "Back documentation and the public record.",
+            "eu": "Fund documentation and the public record.",
+            "trade": "Back documentation that supports enforcement.",
+            "aud": "Put your effort into documented supplier findings.",
+            "jrn": "Build the public record through careful reporting.",
+            "rs": "Build the public record from imagery and documents.",
+            "adv": "Keep your community's testimony on the record.",
+            "law": "Back documentation that supports future cases.",
+            "host": "Support documentation and record-keeping."
+          }
+        }
+      ],
+      "view": {
+        "un": "Your tools are reports and statements. You cannot compel.",
+        "del": "You cannot change a veto. You can decide how your state uses its voice.",
+        "eu": "You must decide whether trade measures are the best remaining tool.",
+        "trade": "Your legal tools are the most concrete in the room. You also see their limits.",
+        "aud": "Markets can act where courts cannot, but only if the evidence can be verified.",
+        "jrn": "When institutions stall, public reporting does the work. It must be accurate.",
+        "rs": "A public record is your contribution. Others will use it for markets and courts.",
+        "adv": "You keep your community's story alive while institutions stall.",
+        "law": "A court abroad is slow but real. You need witnesses and evidence that survive cross-examination.",
+        "host": "The wall at the Council means pressure on neighbouring states increases."
+      }
+    },
+    {
+      "id": "s8a",
+      "tag": "Source lab 2",
+      "title": "Who can decide what?",
+      "text": "In January 2021 the outgoing US administration determined that genocide and crimes against humanity were being committed in Xinjiang, and the incoming administration endorsed the determination. Other legislatures have passed non-binding motions using the word genocide. An independent tribunal in London, which is not a state court, ruled in December 2021 that genocide and crimes against humanity had occurred. The UN assessment did not use the word genocide. No international court has ruled on the question.",
+      "lab": {
+        "intro": "Match each body to what it can legally do.",
+        "options": [
+          "Binding legal verdict",
+          "Political or moral determination",
+          "Assessment and report only"
+        ],
+        "claims": [
+          {
+            "t": "A national legislature passing a motion that uses the word genocide.",
+            "a": "Political or moral determination",
+            "why": "Such motions have political weight but no legal force."
+          },
+          {
+            "t": "An independent tribunal in London that is not a state court.",
+            "a": "Political or moral determination",
+            "why": "It can hear evidence and give a view, but it has no power to bind anyone."
+          },
+          {
+            "t": "The UN human rights office's 2022 assessment.",
+            "a": "Assessment and report only",
+            "why": "It reports and assesses. It does not decide guilt."
+          },
+          {
+            "t": "An international court with jurisdiction, after full proceedings.",
+            "a": "Binding legal verdict",
+            "why": "Only a court with jurisdiction can issue a binding legal finding."
+          },
+          {
+            "t": "A government's formal determination of genocide.",
+            "a": "Political or moral determination",
+            "why": "It has legal and political consequences at home, but it is not a court verdict."
+          }
+        ],
+        "tiers": [
+          {
+            "min": 4,
+            "effects": {
+              "SC": 5
+            },
+            "text": "You can tell a verdict from a view."
+          },
+          {
+            "min": 0,
+            "effects": {
+              "SC": -5
+            },
+            "text": "Mixing up a view and a verdict is the most common way to overstate a case."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s8",
+      "tag": "Decision 6: the genocide label",
+      "title": "The genocide label",
+      "text": "Which term will you use in public?",
+      "choices": [
+        {
+          "text": "Crimes against humanity, the term in the UN assessment.",
+          "effects": {
+            "SC": 10,
+            "IL": 5,
+            "PS": -5
+          },
+          "flags": [
+            "term_cah"
+          ],
+          "result": "Your claim matches the strongest independent finding.",
+          "byRole": {
+            "un": "Use the term in your own assessment: crimes against humanity.",
+            "del": "Use crimes against humanity, the UN's term.",
+            "eu": "Use crimes against humanity.",
+            "trade": "Use crimes against humanity in official documents.",
+            "aud": "Use crimes against humanity in client briefings.",
+            "jrn": "Use crimes against humanity and attribute it.",
+            "rs": "Describe the findings as consistent with crimes against humanity.",
+            "adv": "Use crimes against humanity in public.",
+            "law": "Use crimes against humanity in your filings.",
+            "host": "Use crimes against humanity in official statements."
+          }
+        },
+        {
+          "text": "Genocide, and say clearly that no court has ruled.",
+          "effects": {
+            "PS": 10,
+            "DR": -10,
+            "SC": -5
+          },
+          "flags": [
+            "term_genocide"
+          ],
+          "result": "The word carries emotional force. It also invites the question of legal intent.",
+          "byRole": {
+            "un": "Use the word genocide, noting that no court has ruled.",
+            "del": "Use genocide, saying clearly that no court has ruled.",
+            "eu": "Use genocide, and state that no court has ruled.",
+            "trade": "Use genocide in communications, noting that no court has ruled.",
+            "aud": "Use genocide in briefings, noting that no court has ruled.",
+            "jrn": "Use genocide, attributed, and note that no court has ruled.",
+            "rs": "Describe the findings as genocide, noting that no court has ruled.",
+            "adv": "Use genocide, and say clearly that no court has ruled.",
+            "law": "Plead genocide, and state that no court has ruled.",
+            "host": "Use genocide in statements, noting that no court has ruled."
+          }
+        },
+        {
+          "text": "Describe the facts without legal labels.",
+          "effects": {
+            "SC": 10,
+            "DR": 5,
+            "PS": -10,
+            "JA": -5
+          },
+          "flags": [
+            "term_facts_only"
+          ],
+          "result": "Your evidence is hard to attack and less likely to move a crowd.",
+          "byRole": {
+            "un": "Describe the facts and leave out legal labels.",
+            "del": "Describe the facts without legal labels.",
+            "eu": "Describe the facts without legal labels.",
+            "trade": "Describe the facts in plain terms.",
+            "aud": "Describe the facts in plain terms.",
+            "jrn": "Report the facts without legal labels.",
+            "rs": "Describe what the evidence shows, without legal labels.",
+            "adv": "Describe what happened, without legal labels.",
+            "law": "Plead the facts without legal labels.",
+            "host": "Describe the facts without legal labels."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "tag": "Decision 7: the import ban",
+      "title": "The import ban",
+      "text": "The US Uyghur Forced Labor Prevention Act, signed on 23 December 2021 and in force from June 2022, presumes that goods from Xinjiang, or linked to listed entities, involve forced labour unless importers prove otherwise. By 2026 more than 24,300 shipments had been detained. Campaigners warned that enforcement slowed in 2025. In June 2026 US customs issued a new consolidated guidance for importers, and in August 2026 43 more entities were added to the list. Researchers also report that risks may be redistributed to other countries rather than eliminated. China denies all forced-labour allegations.",
+      "choices": [
+        {
+          "text": "Strengthen and expand enforcement.",
+          "effects": {
+            "JA": 10,
+            "ES": -10,
+            "DR": -10
+          },
+          "flags": [
+            "enforce_expand"
+          ],
+          "result": "Pressure on supply chains rises, and so does friction with trading partners.",
+          "byRole": {
+            "un": "Support strengthening and expanding enforcement.",
+            "del": "Accept expanded enforcement, with exemptions for your state.",
+            "eu": "Strengthen and expand enforcement.",
+            "trade": "Strengthen and expand enforcement.",
+            "aud": "Tighten verification for every supplier.",
+            "jrn": "Report on companies that slip through enforcement.",
+            "rs": "Provide evidence to support wider enforcement.",
+            "adv": "Press for wider enforcement.",
+            "law": "Support wider enforcement and bring cases.",
+            "host": "Accept wider enforcement and its trade effects."
+          }
+        },
+        {
+          "text": "Focus enforcement on proven high-risk sectors.",
+          "effects": {
+            "JA": 5,
+            "ES": -5,
+            "SC": 5
+          },
+          "flags": [
+            "enforce_targeted"
+          ],
+          "result": "Your enforcement rests on the strongest evidence.",
+          "byRole": {
+            "un": "Support enforcement focused on proven high-risk sectors.",
+            "del": "Back enforcement focused on proven high-risk sectors.",
+            "eu": "Focus enforcement on proven high-risk sectors.",
+            "trade": "Focus enforcement on proven high-risk sectors.",
+            "aud": "Focus verification on proven high-risk sectors.",
+            "jrn": "Report on the evidence behind each high-risk listing.",
+            "rs": "Provide imagery for the highest-risk sectors.",
+            "adv": "Back enforcement focused on proven high-risk sectors.",
+            "law": "Back enforcement focused on proven high-risk sectors.",
+            "host": "Accept enforcement focused on proven high-risk sectors."
+          }
+        },
+        {
+          "text": "Relax enforcement for trade stability.",
+          "effects": {
+            "ES": 10,
+            "DR": 5,
+            "JA": -15,
+            "RP": -5
+          },
+          "flags": [
+            "enforce_relaxed"
+          ],
+          "result": "Trade is smoother. The presumption loses its force.",
+          "byRole": {
+            "un": "Accept relaxed enforcement for trade stability.",
+            "del": "Back relaxed enforcement for trade stability.",
+            "eu": "Relax enforcement for trade stability.",
+            "trade": "Relax enforcement for trade stability.",
+            "aud": "Rely on supplier assurances.",
+            "jrn": "Report on the relaxed enforcement.",
+            "rs": "Accept relaxed enforcement and keep documenting.",
+            "adv": "Accept relaxed enforcement, with reluctance.",
+            "law": "Accept relaxed enforcement and focus on courts.",
+            "host": "Back relaxed enforcement for trade stability."
+          }
+        }
+      ],
+      "view": {
+        "un": "You can advise, but the law is not yours. Your findings may inform enforcement.",
+        "del": "Import bans reach your exporters. You must explain your state's position.",
+        "eu": "You track how the US system works and how yours should differ.",
+        "trade": "This is your regime. Each detention must hold up when challenged.",
+        "aud": "Importers ask you for proof of origin. Proof from inside the region is hard to get.",
+        "jrn": "You can trace products to their sources, and you must label what you cannot prove.",
+        "rs": "Your imagery helps identify sites and links. It does not prove forced labour in a given factory.",
+        "adv": "A ban creates pressure. It can also harm workers who have no alternative.",
+        "law": "The presumption of forced labour helps enforcers. It also tests standards of proof.",
+        "host": "Trade routes through your territory may be affected."
+      }
+    },
+    {
+      "id": "s10",
+      "tag": "Decision 8: due diligence",
+      "title": "Due diligence",
+      "text": "The EU adopted a Forced Labour Regulation in 2024, applying from December 2027. Commission guidelines were published on 26 June 2026. Civil society groups want Xinjiang listed as a high-risk region in the planned database. Auditors report that obtaining reliable evidence inside the region is very hard.",
+      "choices": [
+        {
+          "text": "Exit Xinjiang-linked suppliers entirely.",
+          "effects": {
+            "ES": -10,
+            "JA": 5,
+            "SC": 5
+          },
+          "flags": [
+            "exit_suppliers"
+          ],
+          "result": "You avoid exposure and lose a source of supply.",
+          "byRole": {
+            "un": "Support companies that exit Xinjiang-linked suppliers.",
+            "del": "Accept exits by companies in your trading partners.",
+            "eu": "Back exits from Xinjiang-linked suppliers.",
+            "trade": "Encourage exit from Xinjiang-linked suppliers.",
+            "aud": "Exit Xinjiang-linked suppliers entirely.",
+            "jrn": "Report on the companies that exit.",
+            "rs": "Help companies identify suppliers to exit.",
+            "adv": "Press companies to exit Xinjiang-linked suppliers.",
+            "law": "Advise clients to exit Xinjiang-linked suppliers.",
+            "host": "Accept the trade effects of exits."
+          }
+        },
+        {
+          "text": "Stay and audit with improved tools.",
+          "effects": {
+            "ES": 5,
+            "SC": -5
+          },
+          "flags": [
+            "stay_audit"
+          ],
+          "result": "Audits can only be as independent as access allows, and access is limited.",
+          "byRole": {
+            "un": "Support improved audits.",
+            "del": "Back improved audits as a middle path.",
+            "eu": "Back staying with improved audits.",
+            "trade": "Accept improved audits as evidence.",
+            "aud": "Stay and audit with improved tools.",
+            "jrn": "Test whether the audits are independent.",
+            "rs": "Offer imagery to strengthen audits.",
+            "adv": "Question whether audits can be independent.",
+            "law": "Test audit evidence in court.",
+            "host": "Support improved audits."
+          }
+        },
+        {
+          "text": "Stay quietly and rely on assurances.",
+          "effects": {
+            "ES": 10,
+            "JA": -10,
+            "SC": -15
+          },
+          "flags": [
+            "stay_quiet"
+          ],
+          "result": "Assurances are easy to get and hard to believe.",
+          "byRole": {
+            "un": "Accept supplier assurances for now.",
+            "del": "Accept companies' assurances.",
+            "eu": "Accept companies' assurances.",
+            "trade": "Accept supplier assurances.",
+            "aud": "Stay quietly and rely on assurances.",
+            "jrn": "Report only what companies say.",
+            "rs": "Do not challenge company assurances.",
+            "adv": "Accept assurances, reluctantly.",
+            "law": "Accept assurances and move on.",
+            "host": "Accept companies' assurances."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "tag": "Decision 9: complicity and cost",
+      "title": "Complicity and cost",
+      "text": "Pulling out of supply chains can hurt workers who have no alternative, and may shift production elsewhere. Staying may support abuses. Neither option is clean.",
+      "choices": [
+        {
+          "text": "Support worker-centred transitions: alternative jobs and remediation where possible.",
+          "effects": {
+            "RP": 5,
+            "ES": -5,
+            "JA": 5
+          },
+          "flags": [
+            "worker_transition"
+          ],
+          "result": "The cost falls on you, not on the workers.",
+          "byRole": {
+            "un": "Support worker-centred transitions.",
+            "del": "Support transition programmes for affected workers.",
+            "eu": "Fund worker-centred transitions.",
+            "trade": "Support transition programmes for affected workers.",
+            "aud": "Back alternative jobs and remediation for workers.",
+            "jrn": "Report on what happens to workers after exits.",
+            "rs": "Map where affected workers could find alternative jobs.",
+            "adv": "Support worker-centred transitions.",
+            "law": "Support remediation claims for workers.",
+            "host": "Support worker-centred transitions."
+          }
+        },
+        {
+          "text": "Maintain a hard line on exposure.",
+          "effects": {
+            "JA": 10,
+            "ES": -10,
+            "RP": -5
+          },
+          "result": "Your line is clear. Some workers lose income.",
+          "byRole": {
+            "un": "Maintain a hard line on exposure.",
+            "del": "Maintain a hard line on exposure.",
+            "eu": "Maintain a hard line on exposure.",
+            "trade": "Maintain a hard line on exposure.",
+            "aud": "Maintain a hard line: no exposure.",
+            "jrn": "Press companies hard on their exposure.",
+            "rs": "Support a hard line, and supply evidence.",
+            "adv": "Press for a hard line on exposure.",
+            "law": "Press for a hard line, with legal consequences.",
+            "host": "Accept a hard line, despite the cost to you."
+          }
+        },
+        {
+          "text": "Leave the problem to industry self-regulation.",
+          "effects": {
+            "ES": 5,
+            "JA": -10,
+            "SC": -5
+          },
+          "result": "The industry sets the standard, and you inherit it.",
+          "byRole": {
+            "un": "Leave it to industry self-regulation.",
+            "del": "Accept industry self-regulation.",
+            "eu": "Leave it to industry self-regulation.",
+            "trade": "Leave it to industry self-regulation.",
+            "aud": "Rely on industry self-regulation.",
+            "jrn": "Report on how self-regulation is working.",
+            "rs": "Accept self-regulation and keep monitoring.",
+            "adv": "Accept self-regulation, reluctantly.",
+            "law": "Accept self-regulation and focus on courts.",
+            "host": "Accept industry self-regulation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "tag": "Decision 10: Argentina",
+      "title": "Argentina",
+      "text": "On 16 August 2022, Uyghur rights groups filed a criminal complaint in Argentina under universal jurisdiction. A prosecutor shelved it. On 11 July 2024 the Federal Court of Criminal Cassation reversed that and ordered an investigation, and on 18 June 2025 it ruled again that the case should proceed. Proceedings are likely to take years, and any arrest depends on the movements of officials.",
+      "choices": [
+        {
+          "text": "Invest in the case: evidence, witnesses and funding.",
+          "cost": 1,
+          "effects": {
+            "JA": 10,
+            "PI": -5
+          },
+          "flags": [
+            "argentina_invest"
+          ],
+          "result": "You have a live case in a real court.",
+          "byRole": {
+            "un": "Support the Argentine case with documentation.",
+            "del": "Back the Argentine case in public.",
+            "eu": "Fund the Argentine case.",
+            "trade": "Provide trade data for the Argentine case.",
+            "aud": "Provide supplier findings for the Argentine case.",
+            "jrn": "Report closely on the Argentine case.",
+            "rs": "Provide imagery for the Argentine case.",
+            "adv": "Provide testimony and support for the Argentine case.",
+            "law": "Invest in the Argentine case: evidence, witnesses, funding.",
+            "host": "Cooperate with requests for the Argentine case."
+          }
+        },
+        {
+          "text": "Treat it as symbolic and spend elsewhere.",
+          "effects": {
+            "PI": 5,
+            "JA": -5
+          },
+          "result": "You free up resources and weaken a rare route.",
+          "byRole": {
+            "un": "Treat the case as symbolic.",
+            "del": "Treat the case as symbolic.",
+            "eu": "Treat the case as symbolic.",
+            "trade": "Treat the case as symbolic.",
+            "aud": "Treat the case as symbolic.",
+            "jrn": "Treat the case as a minor story.",
+            "rs": "Treat the case as symbolic.",
+            "adv": "Treat the case as symbolic, with disappointment.",
+            "law": "Treat the case as symbolic and spend elsewhere.",
+            "host": "Treat the case as symbolic."
+          }
+        },
+        {
+          "text": "Open a parallel case in another country.",
+          "effects": {
+            "JA": 10,
+            "DR": -10,
+            "ES": -5
+          },
+          "flags": [
+            "second_forum"
+          ],
+          "result": "A second forum doubles the options and the diplomatic cost.",
+          "byRole": {
+            "un": "Support a parallel case in another country.",
+            "del": "Back a parallel case in another country.",
+            "eu": "Fund a parallel case in another country.",
+            "trade": "Support a parallel case in another country.",
+            "aud": "Support a parallel case with supplier findings.",
+            "jrn": "Report on a parallel case.",
+            "rs": "Provide imagery for a parallel case.",
+            "adv": "Support a parallel case with testimony.",
+            "law": "Open a parallel case in another country.",
+            "host": "Cooperate with a parallel case."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "tag": "Decision 11: neighbours",
+      "title": "Neighbours and deportation",
+      "text": "Rights groups have reported pressure on states to return Uyghurs to China and have warned about cases in several countries. International refugee law bars sending people to places where they risk torture or persecution, which is the principle of non-refoulement. Host states face trade and diplomatic pressure.",
+      "choices": [
+        {
+          "text": "Apply non-refoulement strictly.",
+          "effects": {
+            "RP": 15,
+            "DR": -15,
+            "ES": -10
+          },
+          "flags": [
+            "nonrefoulement_strict"
+          ],
+          "result": "You protect the people in front of you and pay for it.",
+          "byRole": {
+            "un": "Press for strict non-refoulement.",
+            "del": "Back strict non-refoulement.",
+            "eu": "Back strict non-refoulement.",
+            "trade": "Back strict non-refoulement despite the trade risk.",
+            "aud": "Back strict non-refoulement.",
+            "jrn": "Report on cases and press for strict non-refoulement.",
+            "rs": "Map the cases and press for strict non-refoulement.",
+            "adv": "Demand strict non-refoulement.",
+            "law": "Argue that non-refoulement binds the host state.",
+            "host": "Apply non-refoulement strictly."
+          }
+        },
+        {
+          "text": "Handle cases quietly, case by case.",
+          "effects": {
+            "RP": 5,
+            "DR": -5,
+            "SC": -5
+          },
+          "result": "Some people are protected, and nothing is on the record.",
+          "byRole": {
+            "un": "Handle cases quietly, one by one.",
+            "del": "Handle cases quietly, one by one.",
+            "eu": "Handle cases quietly, one by one.",
+            "trade": "Handle cases quietly, one by one.",
+            "aud": "Handle cases quietly, one by one.",
+            "jrn": "Report cases quietly, without detail.",
+            "rs": "Map the routes, and share only privately.",
+            "adv": "Handle cases quietly, one by one.",
+            "law": "Handle cases quietly, one by one.",
+            "host": "Handle cases quietly, case by case."
+          }
+        },
+        {
+          "text": "Comply with the bilateral request.",
+          "effects": {
+            "DR": 10,
+            "ES": 5,
+            "RP": -20,
+            "JA": -10
+          },
+          "flags": [
+            "deported"
+          ],
+          "result": "The relationship is smooth. People at risk are sent back.",
+          "byRole": {
+            "un": "Accept the bilateral request as unavoidable.",
+            "del": "Accept the bilateral request as unavoidable.",
+            "eu": "Accept the bilateral request as unavoidable.",
+            "trade": "Accept the bilateral request as unavoidable.",
+            "aud": "Accept the bilateral request as unavoidable.",
+            "jrn": "Report the bilateral request without comment.",
+            "rs": "Accept the bilateral request as unavoidable.",
+            "adv": "Accept the bilateral request, with distress.",
+            "law": "Accept the bilateral request as unavoidable.",
+            "host": "Comply with the bilateral request."
+          }
+        }
+      ],
+      "view": {
+        "un": "You can point to the principle of non-refoulement. You cannot prevent a return.",
+        "del": "Your state could be asked to do the same. You think about precedents.",
+        "eu": "You can offer support and pressure in equal parts. Your credibility depends on consistency.",
+        "trade": "Bilateral trade ties shape the pressure that host states feel.",
+        "aud": "Your clients' interests and the principle of protection can pull in different directions.",
+        "jrn": "You can document cases and report them. You need to protect the people involved.",
+        "rs": "You can map the routes. The legal and human questions are for others.",
+        "adv": "Your community members are the ones at risk. You advocate for them without being able to protect them.",
+        "law": "Non-refoulement is a binding principle. A host state must decide whether to apply it.",
+        "host": "You decide. Your state faces pressure from both sides, and the people in front of you face the consequences."
+      }
+    },
+    {
+      "id": "s14",
+      "tag": "Decision 12: testimony and safety",
+      "title": "Testimony and safety",
+      "text": "Rights groups report that people abroad who speak about Xinjiang may face intimidation, and that relatives at home may be put under pressure. Testimony is evidence, but it can carry personal costs.",
+      "choices": [
+        {
+          "text": "Publish identifiable testimony, with consent.",
+          "effects": {
+            "SC": 10,
+            "RP": -5,
+            "PS": 5
+          },
+          "flags": [
+            "identified_testimony"
+          ],
+          "result": "A named account is powerful evidence. The risk falls on the person who gave it.",
+          "byRole": {
+            "un": "Support identified testimony, with consent.",
+            "del": "Back identified testimony, with consent.",
+            "eu": "Back identified testimony, with consent.",
+            "trade": "Use identified testimony, with consent, in enforcement.",
+            "aud": "Use identified testimony, with consent, in due diligence.",
+            "jrn": "Publish identified testimony, with consent.",
+            "rs": "Pair identified testimony with your imagery, with consent.",
+            "adv": "Give identified testimony, with consent.",
+            "law": "Use identified testimony, with consent, in court.",
+            "host": "Allow identified testimony, with consent, from arrivals."
+          }
+        },
+        {
+          "text": "Use protected or anonymised testimony, and corroborate it.",
+          "effects": {
+            "SC": 5,
+            "RP": 5,
+            "PS": -5
+          },
+          "flags": [
+            "protected_testimony"
+          ],
+          "result": "The witness is safer, and the evidence is easier to challenge.",
+          "byRole": {
+            "un": "Use protected or anonymised testimony, corroborated.",
+            "del": "Back protected or anonymised testimony.",
+            "eu": "Back protected or anonymised testimony.",
+            "trade": "Use protected or anonymised testimony, corroborated.",
+            "aud": "Use protected or anonymised testimony, corroborated.",
+            "jrn": "Publish protected testimony, corroborated.",
+            "rs": "Corroborate protected testimony with imagery.",
+            "adv": "Give protected testimony, with corroboration.",
+            "law": "Use protected testimony, corroborated, in court.",
+            "host": "Protect the identity of those who testify."
+          }
+        },
+        {
+          "text": "Withhold testimony for safety.",
+          "effects": {
+            "RP": 5,
+            "SC": -5,
+            "JA": -10
+          },
+          "result": "Safety is protected. The record loses a voice.",
+          "byRole": {
+            "un": "Withhold testimony for safety.",
+            "del": "Withhold testimony for safety.",
+            "eu": "Withhold testimony for safety.",
+            "trade": "Withhold testimony for safety.",
+            "aud": "Withhold testimony for safety.",
+            "jrn": "Withhold testimony for safety.",
+            "rs": "Withhold testimony for safety.",
+            "adv": "Withhold your testimony, to protect your family.",
+            "law": "Withhold testimony for safety.",
+            "host": "Withhold testimony for safety."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "tag": "Decision 13: whose coalition?",
+      "title": "Whose coalition?",
+      "text": "China has won support from many states on Xinjiang, particularly in the Global South. Some governments argue that human rights scrutiny is applied selectively and that trade and development are also rights. Western governments argue that serious violations should not be exempt from scrutiny.",
+      "choices": [
+        {
+          "text": "Build a broad coalition on narrow, shared principles.",
+          "effects": {
+            "DR": 10,
+            "JA": -5,
+            "IL": 5
+          },
+          "result": "More states join, on a smaller agreement.",
+          "byRole": {
+            "un": "Build a broad coalition on narrow, shared principles.",
+            "del": "Back a broad coalition on narrow, shared principles.",
+            "eu": "Build a broad coalition on narrow, shared principles.",
+            "trade": "Support a broad coalition on narrow principles.",
+            "aud": "Support a broad coalition on narrow principles.",
+            "jrn": "Report on the coalition and its limits.",
+            "rs": "Provide neutral evidence to a broad coalition.",
+            "adv": "Back a broad coalition, even if it is cautious.",
+            "law": "Back a broad coalition on narrow principles.",
+            "host": "Support a broad coalition on narrow principles."
+          }
+        },
+        {
+          "text": "Press a strong, shared statement.",
+          "effects": {
+            "IL": 5,
+            "DR": -10,
+            "JA": 5
+          },
+          "result": "A clear text, and fewer signatories.",
+          "byRole": {
+            "un": "Press a strong, shared statement.",
+            "del": "Press a strong, shared statement.",
+            "eu": "Press a strong, shared statement.",
+            "trade": "Support a strong, shared statement.",
+            "aud": "Support a strong, shared statement.",
+            "jrn": "Report on the strong statement and its reception.",
+            "rs": "Provide evidence for a strong statement.",
+            "adv": "Press for a strong, shared statement.",
+            "law": "Support a strong, shared statement.",
+            "host": "Support a strong, shared statement."
+          }
+        },
+        {
+          "text": "Prioritise bilateral trade and development ties.",
+          "effects": {
+            "ES": 10,
+            "DR": 5,
+            "JA": -15,
+            "IL": -10
+          },
+          "result": "Relationships are safe, and the issue goes quiet.",
+          "byRole": {
+            "un": "Put bilateral trade and development ties first.",
+            "del": "Put bilateral trade and development ties first.",
+            "eu": "Put bilateral trade and development ties first.",
+            "trade": "Put bilateral trade and development ties first.",
+            "aud": "Put bilateral trade and development ties first.",
+            "jrn": "Report on the trade-first approach.",
+            "rs": "Accept a trade-first approach and keep documenting.",
+            "adv": "Accept a trade-first approach, with concern.",
+            "law": "Accept a trade-first approach and focus on courts.",
+            "host": "Put bilateral trade and development ties first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "tag": "Source lab 3",
+      "title": "Final evidence review",
+      "text": "You are putting together a case file. Label each claim by how well the evidence supports it, as you would before standing behind it in public.",
+      "lab": {
+        "claims": [
+          {
+            "t": "The UN assessment said the detention may constitute international crimes, in particular crimes against humanity.",
+            "a": "Documented",
+            "why": "This is what the assessment says."
+          },
+          {
+            "t": "The UN assessment found that genocide occurred.",
+            "a": "Disputed",
+            "why": "The assessment did not use the word genocide."
+          },
+          {
+            "t": "The Human Rights Council voted 17 to 19, with 11 abstentions, against holding a debate.",
+            "a": "Documented",
+            "why": "Recorded in the Council's vote."
+          },
+          {
+            "t": "The ICC Prosecutor declined to open an investigation in December 2020 because China is not a member.",
+            "a": "Documented",
+            "why": "The decision and its reasoning are on record."
+          },
+          {
+            "t": "China holds a Security Council veto, and the Council has not acted on Xinjiang.",
+            "a": "Documented",
+            "why": "Both parts are on record."
+          },
+          {
+            "t": "The US government determined in January 2021 that genocide was occurring.",
+            "a": "Documented",
+            "why": "A political determination that is on record."
+          },
+          {
+            "t": "The Chinese government denies genocide and forced labour.",
+            "a": "Documented",
+            "why": "Stated repeatedly in official statements."
+          },
+          {
+            "t": "More than 24,300 shipments had been detained under the US import ban by 2026.",
+            "a": "Credible",
+            "why": "Reported from enforcement data by law-firm and trade analyses. Cite the source."
+          },
+          {
+            "t": "Argentina's top criminal court ruled in 2024 and 2025 that the case should proceed.",
+            "a": "Documented",
+            "why": "Reported by several independent outlets and legal bodies."
+          },
+          {
+            "t": "Forced labour has been independently verified in every Xinjiang factory.",
+            "a": "Disputed",
+            "why": "No source claims this, and independent access is limited."
+          }
+        ],
+        "tiers": [
+          {
+            "min": 8,
+            "effects": {
+              "SC": 10
+            },
+            "text": "A case file you could defend."
+          },
+          {
+            "min": 7,
+            "effects": {},
+            "text": "Mostly sound."
+          },
+          {
+            "min": 0,
+            "effects": {
+              "SC": -10
+            },
+            "text": "Too many claims were mislabelled. This file would not survive scrutiny."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s17",
+      "tag": "Final decision",
+      "title": "Your last move",
+      "text": "Every role has a final move tied to its work. Choose which you will stand behind.",
+      "choices": [
+        {
+          "text": "Take the first route for your role.",
+          "byRole": {
+            "un": "Publish a follow-up report.",
+            "del": "Back a new Council initiative.",
+            "eu": "Coordinate trade measures.",
+            "trade": "Extend enforcement.",
+            "aud": "Disclose supplier findings.",
+            "jrn": "Publish a major investigation.",
+            "rs": "Release a full dataset.",
+            "adv": "Support a global campaign.",
+            "law": "Push for arrest steps.",
+            "host": "Adopt a standing protection policy."
+          },
+          "effects": {
+            "JA": 5,
+            "IL": 5
+          },
+          "flags": [
+            "final_a"
+          ],
+          "result": "You commit to the more public route."
+        },
+        {
+          "text": "Take the second route for your role.",
+          "byRole": {
+            "un": "Keep quiet diplomacy going.",
+            "del": "Stay neutral.",
+            "eu": "Seek a dialogue channel.",
+            "trade": "Hold the current level.",
+            "aud": "Negotiate exit.",
+            "jrn": "Wait for corroboration.",
+            "rs": "Limit access to protect sources.",
+            "adv": "Concentrate on family cases.",
+            "law": "Consolidate the case.",
+            "host": "Manage cases one by one."
+          },
+          "effects": {
+            "DR": 5,
+            "SC": 5
+          },
+          "flags": [
+            "final_b"
+          ],
+          "result": "You commit to the more careful route."
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "title": "Credibility Collapse",
+      "text": "Your case was discredited. That helps those who deny the abuses, and it costs everyone who relied on you.",
+      "cond": {
+        "ind": {
+          "SC": "<=25"
+        }
+      }
+    },
+    {
+      "title": "The Evidence Standard",
+      "text": "A credible record exists, built carefully and honestly labelled. No enforcement route exists yet, but nothing else can work without this.",
+      "cond": {
+        "any": [
+          "record_track",
+          "remote_evidence"
+        ],
+        "ind": {
+          "SC": ">=70"
+        }
+      }
+    },
+    {
+      "title": "Accountability by Other Means",
+      "text": "Pressure came through trade rules and national courts, not through the institutions that were meant to provide it.",
+      "cond": {
+        "all": [
+          "markets_track"
+        ],
+        "any": [
+          "enforce_targeted",
+          "exit_suppliers"
+        ],
+        "ind": {
+          "JA": ">=55"
+        }
+      }
+    },
+    {
+      "title": "Diplomatic Compromise",
+      "text": "Relationships held and access survived. The question of accountability was set aside.",
+      "cond": {
+        "ind": {
+          "DR": ">=65",
+          "JA": "<40"
+        }
+      }
+    },
+    {
+      "title": "Silence by Design",
+      "text": "Institutions, markets and neighbours each found a reason not to act, and the combination amounted to silence.",
+      "cond": {
+        "any": [
+          "voted_against",
+          "enforce_relaxed",
+          "deported"
+        ],
+        "ind": {
+          "JA": "<35"
+        }
+      }
+    },
+    {
+      "title": "Fragmented Response",
+      "text": "Some routes opened and others closed. Nothing was decisive, and nothing was nothing.",
+      "cond": null
+    }
+  ],
+  "mirrors": [
+    [
+      "UN assessment (Scene 3)",
+      "Published 31 Aug 2022: violations may constitute crimes against humanity; not called genocide; China rejected it",
+      "Wording matters, and findings are not court verdicts."
+    ],
+    [
+      "Human Rights Council vote (Scene 4)",
+      "6 Oct 2022: 17 for, 19 against, 11 abstentions; debate rejected",
+      "Politics and trade shape the vote."
+    ],
+    [
+      "ICC (Scene 6)",
+      "Dec 2020: Prosecutor declined to proceed; China is not a member; host-state claims judged insufficient then",
+      "Jurisdiction depends on territory or state consent."
+    ],
+    [
+      "Security Council (Scene 7)",
+      "No action; China holds a veto",
+      "The accountable cannot be compelled by the body they sit on."
+    ],
+    [
+      "Terminology (Scene 8)",
+      "US determined genocide (Jan 2021); the UN did not; no international court has ruled",
+      "Who may use a legal label, and with what effect."
+    ],
+    [
+      "Import bans (Scene 9)",
+      "US law since 2022; 24,300+ shipments detained by 2026; enforcement uneven",
+      "Markets can act where courts cannot, with trade-offs."
+    ],
+    [
+      "EU law (Scene 10)",
+      "Regulation adopted 2024; applies from Dec 2027",
+      "Delays and evidence problems."
+    ],
+    [
+      "Argentina (Scene 12)",
+      "Case proceeding after rulings in 2024 and 2025",
+      "Slow, symbolic, but alive."
+    ],
+    [
+      "China's position",
+      "Denies genocide, forced labour and religious oppression; says it follows the law and counter-terrorism needs",
+      "Be able to state it fairly and test it against evidence."
+    ]
+  ],
+  "prompts": [
+    "To what extent are human rights universal in principle but selective in practice? Use at least two cases from the game, and say how confident you can be in your evidence for each.",
+    "Which of the four levels showed the clearest gap between international law and enforcement, and why?",
+    "Compare how a government, an independent tribunal and a UN office use the word genocide. What does each have the power to decide?"
+  ]
+}
