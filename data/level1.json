@@ -1,0 +1,947 @@
+{
+  "title": "Tamaris",
+  "pc": 3,
+  "intro": "The Republic of Tamaris is a fictional democracy. Beneath the highlands of the Quillan people lies a vast lithium and cobalt deposit. Every character here is invented. Real institutions and their real limits appear throughout, and real cases are shown at the end.",
+  "indicators": [
+    {
+      "k": "RP",
+      "n": "Rights Protection"
+    },
+    {
+      "k": "PS",
+      "n": "Public Support"
+    },
+    {
+      "k": "IL",
+      "n": "International Legitimacy"
+    },
+    {
+      "k": "ES",
+      "n": "Economic Stability"
+    }
+  ],
+  "roles": [
+    {
+      "id": "president",
+      "name": "President Elena Vargas",
+      "desc": "You can issue decrees and command the security forces. Your coalition is fragile and an election is 18 months away.",
+      "goals": [
+        "ES",
+        "PS"
+      ]
+    },
+    {
+      "id": "quispe",
+      "name": "Quillan leader Tomas Quispe",
+      "desc": "You have no state power, but you can mobilise your people, blockade roads and petition courts. Your community is divided.",
+      "goals": [
+        "RP",
+        "PS"
+      ]
+    },
+    {
+      "id": "okafor",
+      "name": "Human rights lawyer Amara Okafor",
+      "desc": "You work through courts and international petitions. Processes are slow and enforcement is weak.",
+      "goals": [
+        "RP",
+        "IL"
+      ]
+    },
+    {
+      "id": "ferreira",
+      "name": "Journalist Lucia Ferreira",
+      "desc": "You can investigate and publish. You must protect sources and survive defamation suits.",
+      "goals": [
+        "IL",
+        "RP"
+      ]
+    }
+  ],
+  "collapse": [
+    {
+      "id": "flight",
+      "title": "Capital flight and sanctions threat",
+      "text": "Investors and trading partners react to the abuses behind your growth.",
+      "ind": {
+        "ES": ">=85",
+        "RP": "<=25"
+      },
+      "effects": {
+        "ES": -15,
+        "IL": -10
+      }
+    },
+    {
+      "id": "fiscal",
+      "title": "Fiscal crisis",
+      "text": "The state cannot pay for the protections it promised.",
+      "ind": {
+        "RP": ">=85",
+        "ES": "<=25"
+      },
+      "effects": {
+        "PS": -15,
+        "RP": -10
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "tag": "Fictional",
+      "title": "The discovery",
+      "text": "Surveyors confirm one of the world's largest lithium and cobalt deposits under the Quillan highlands. These minerals are vital for batteries and the green-energy transition. Tamaris is in debt, and the concession could bring jobs and revenue. For the Quillan, the highlands are home, heritage and identity."
+    },
+    {
+      "id": "s2",
+      "tag": "Fictional",
+      "title": "Your chair",
+      "text": "You have a private briefing.",
+      "byRole": {
+        "president": "A coalition partner warns that any delay will cost you the election. You will need to balance growth, survival and rights.",
+        "quispe": "Your elders disagree. Some want to negotiate and some want a blockade. Whatever you choose, you will have to hold the community together.",
+        "okafor": "A client community asks whether the law can stop a mining concession. You know the courts are slow.",
+        "ferreira": "A source says the concession contract was signed before any consultation took place. You have not yet seen the document."
+      }
+    },
+    {
+      "id": "s3",
+      "tag": "Decision 1",
+      "title": "The concession",
+      "text": "The government announces the concession. About 14,000 Quillan are slated for relocation. Aurelion Minerals promises jobs and compensation. No consultation has been held. Tamaris has ratified ILO Convention 169, which requires consultation with Indigenous peoples.",
+      "mirror": "In Saramaka People v. Suriname (2007), the Inter-American Court addressed mining and logging concessions granted on tribal land without consultation. In Sarayaku v. Ecuador (2012), the Court held the state responsible for failing to consult before oil concessions.",
+      "choices": [
+        {
+          "text": "Fast-track it.",
+          "byRole": {
+            "president": "Sign the contract and announce it.",
+            "quispe": "Call a blockade at once.",
+            "okafor": "Demand immediate court action.",
+            "ferreira": "Publish the contract now."
+          },
+          "cost": 1,
+          "effects": {
+            "ES": 10,
+            "PS": -5,
+            "RP": -10,
+            "IL": -5
+          },
+          "flags": [
+            "fast_track"
+          ],
+          "result": "The pace is set. Consultation is now a question the other side must force."
+        },
+        {
+          "text": "Put process first.",
+          "byRole": {
+            "president": "Pause the project for consultation.",
+            "quispe": "Ask for formal talks.",
+            "okafor": "Seek an injunction on consultation grounds.",
+            "ferreira": "Seek both sides' accounts first."
+          },
+          "effects": {
+            "RP": 10,
+            "ES": -5,
+            "PS": 5
+          },
+          "flags": [
+            "consultation_demanded"
+          ],
+          "result": "You have bought time and credibility, at a cost to speed."
+        },
+        {
+          "text": "Take the middle road.",
+          "byRole": {
+            "president": "Sign now and promise consultation later.",
+            "quispe": "Negotiate directly with Aurelion.",
+            "okafor": "Collect evidence and wait.",
+            "ferreira": "Investigate the contract's terms first."
+          },
+          "effects": {
+            "ES": 5,
+            "RP": -5
+          },
+          "flags": [
+            "sham_consultation_risk"
+          ],
+          "result": "Something looks like progress. Whether it is real depends on what follows."
+        }
+      ],
+      "view": {
+        "president": "Your coalition wants the revenue now. The contract is ready, and every week of delay costs you votes.",
+        "quispe": "Fourteen thousand of your people face relocation. Nobody consulted you, and your elders are split on how to respond.",
+        "okafor": "ILO 169 requires consultation. Your strongest argument is that none took place before the contract was signed.",
+        "ferreira": "Your source has the contract. You must decide whether to publish before you have heard from both sides."
+      }
+    },
+    {
+      "id": "s4",
+      "tag": "Decision 2",
+      "title": "The blockade",
+      "text": "Quillan families block the only access road. Aurelion demands that the government protect its assets. Cameras arrive.",
+      "choices": [
+        {
+          "text": "Clear the road by force (or defend against it).",
+          "cost": 1,
+          "effects": {
+            "ES": 10,
+            "RP": -15,
+            "IL": -10,
+            "PS": -5
+          },
+          "flags": [
+            "force_used"
+          ],
+          "result": "The road reopens. Images of the operation travel faster than the official account.",
+          "byRole": {
+            "president": "Order the army to clear the road.",
+            "quispe": "Meet force with force if the army comes.",
+            "okafor": "Demand an immediate court order, and escalate publicly if refused.",
+            "ferreira": "Publish a live exposé of the confrontation."
+          }
+        },
+        {
+          "text": "Pause the works and open dialogue.",
+          "cost": 1,
+          "effects": {
+            "RP": 10,
+            "PS": 5,
+            "ES": -10
+          },
+          "flags": [
+            "dialogue_open"
+          ],
+          "result": "Talks begin. Hardliners on both sides are unhappy.",
+          "byRole": {
+            "president": "Pause the works and open dialogue.",
+            "quispe": "Lift the blockade for talks and accept a pause.",
+            "okafor": "Press for a negotiated pause with legal guarantees.",
+            "ferreira": "Report on the talks and keep both sides honest."
+          }
+        },
+        {
+          "text": "Offer a consultation process, but let works continue.",
+          "effects": {
+            "ES": 5,
+            "RP": -5,
+            "IL": -5
+          },
+          "flags": [
+            "sham_consultation"
+          ],
+          "result": "Reporters begin to call it consultation in name only.",
+          "byRole": {
+            "president": "Offer consultation but let works continue.",
+            "quispe": "Accept a consultation process while keeping the blockade in reserve.",
+            "okafor": "Accept a consultation process and document whether it is real.",
+            "ferreira": "Investigate whether the consultation is genuine."
+          }
+        }
+      ],
+      "view": {
+        "president": "Aurelion's executives are calling, and the army says it can clear the road. The cameras are already there.",
+        "quispe": "Your families hold the road. If the army comes, you must choose between holding the line and protecting people.",
+        "okafor": "You can seek an urgent order against force, but courts move slower than soldiers.",
+        "ferreira": "You are on the road with the families. What you film in the next hour may shape the whole debate."
+      }
+    },
+    {
+      "id": "s5",
+      "tag": "Decision 3",
+      "title": "The leak",
+      "text": "A leaked audit shows forced labour in subcontractor camps: passports held and wages withheld. The story trends nationally. Aurelion says it did not know. Subcontractors say they followed company schedules.",
+      "choices": [
+        {
+          "text": "Deny it and discredit the report.",
+          "effects": {
+            "PS": -5,
+            "IL": -10,
+            "RP": -10
+          },
+          "flags": [
+            "denial"
+          ],
+          "result": "The denial holds for a few days. Then a second source appears.",
+          "byRole": {
+            "president": "Deny it and discredit the report.",
+            "quispe": "Say nothing about the workers, to protect your negotiating position.",
+            "okafor": "Hold the evidence back and settle for a private warning.",
+            "ferreira": "Run the story without confirming it."
+          }
+        },
+        {
+          "text": "Order an independent audit and publish it.",
+          "effects": {
+            "IL": 10,
+            "RP": 10,
+            "ES": -5
+          },
+          "flags": [
+            "audit_ordered"
+          ],
+          "result": "The audit costs money and embarrasses people. It also gives you something to point to.",
+          "byRole": {
+            "president": "Order an independent audit and publish it.",
+            "quispe": "Demand the audit and back the workers publicly.",
+            "okafor": "File for an independent audit under court supervision.",
+            "ferreira": "Publish the audit with your sourcing explained."
+          }
+        },
+        {
+          "text": "Press for a quiet fix.",
+          "effects": {
+            "ES": 5,
+            "RP": 5,
+            "IL": -5
+          },
+          "flags": [
+            "private_fix"
+          ],
+          "result": "Conditions improve for some workers. If the story leaks again, the quiet fix will look like a cover-up.",
+          "byRole": {
+            "president": "Press for a quiet fix.",
+            "quispe": "Negotiate remediation directly with Aurelion.",
+            "okafor": "Agree a confidential remediation deal.",
+            "ferreira": "Hold the story while the company promises a fix."
+          }
+        }
+      ],
+      "view": {
+        "president": "The audit points at subcontractors your government licensed. Your denial or your investigation will be quoted back to you.",
+        "quispe": "Quillan workers are in those camps. You must decide whether to speak for them or protect your negotiating position.",
+        "okafor": "Forced labour is a clear violation. The leak gives you evidence, but you need to know how it was obtained.",
+        "ferreira": "The audit is your story. Your source's safety and the story's accuracy both depend on what you publish first."
+      }
+    },
+    {
+      "id": "s5b",
+      "tag": "Decision 3b",
+      "title": "Aurelion in the dock",
+      "cond": {
+        "any": [
+          "denial",
+          "private_fix"
+        ]
+      },
+      "text": "The cover-up does not hold. Investors and a foreign court begin to ask who knew what about the subcontractor camps, and the workers' families look for someone to sue. Aurelion's shares fall and its board starts looking for a way out.",
+      "mirror": "Real corporate-accountability debates ask who is responsible for abuses in a supply chain: the company, the subcontractor or the state.",
+      "choices": [
+        {
+          "text": "Back litigation against Aurelion and its subcontractors.",
+          "byRole": {
+            "president": "Support the investors' suit and cooperate with foreign courts.",
+            "quispe": "Join the workers' suit against Aurelion and its subcontractors.",
+            "okafor": "Lead the litigation against Aurelion and its subcontractors.",
+            "ferreira": "Publish the full supply-chain evidence for the court."
+          },
+          "effects": {
+            "RP": 10,
+            "IL": 10,
+            "ES": -10
+          },
+          "flags": [
+            "corporate_suit"
+          ],
+          "result": "The case moves into the courts. Aurelion's exposure grows, and so does the cost to Tamaris's economy."
+        },
+        {
+          "text": "Negotiate a remediation fund.",
+          "byRole": {
+            "president": "Broker a remediation fund paid by Aurelion.",
+            "quispe": "Negotiate a remediation fund for affected families.",
+            "okafor": "Negotiate a remediation fund with enforceable terms.",
+            "ferreira": "Report on the fund and test whether it pays out."
+          },
+          "effects": {
+            "RP": 5,
+            "ES": -5
+          },
+          "flags": [
+            "remediation_fund"
+          ],
+          "result": "Workers are compensated without a trial. Whether the fund pays out is a question that will return."
+        },
+        {
+          "text": "Shield the company.",
+          "byRole": {
+            "president": "Shield the company to protect jobs and revenue.",
+            "quispe": "Stay out of it and focus on the land.",
+            "okafor": "Stay out of the litigation.",
+            "ferreira": "Drop the story to protect your source."
+          },
+          "effects": {
+            "ES": 5,
+            "IL": -10,
+            "RP": -5
+          },
+          "flags": [
+            "shield_company"
+          ],
+          "result": "The company is protected for now. The story will be told elsewhere."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "tag": "Decision 4",
+      "title": "The emergency decree",
+      "text": "After a night of violence, an emergency decree bans gatherings near the mine and labels some protest organisers extremists under a counterterrorism law.",
+      "choices": [
+        {
+          "text": "Uphold the decree.",
+          "effects": {
+            "ES": 5,
+            "RP": -15,
+            "IL": -10
+          },
+          "flags": [
+            "decree_extremists"
+          ],
+          "result": "Security improves on paper. Speech and assembly do not.",
+          "byRole": {
+            "president": "Uphold the decree.",
+            "quispe": "Comply with the decree and stand down the protests.",
+            "okafor": "Accept the decree and avoid confrontation.",
+            "ferreira": "Comply with the decree and keep away from the mine."
+          }
+        },
+        {
+          "text": "Narrow it: keep a perimeter, drop the label.",
+          "effects": {
+            "RP": 5,
+            "ES": -5
+          },
+          "result": "A compromise that satisfies neither side fully.",
+          "byRole": {
+            "president": "Narrow it: keep a perimeter, drop the label.",
+            "quispe": "Accept a narrowed decree if the label is dropped.",
+            "okafor": "Press for a narrower decree and negotiate the label's removal.",
+            "ferreira": "Report the compromise and keep the pressure on the label."
+          }
+        },
+        {
+          "text": "Repeal it and open talks.",
+          "cost": 1,
+          "effects": {
+            "RP": 10,
+            "PS": 5,
+            "ES": -5
+          },
+          "flags": [
+            "decree_repealed"
+          ],
+          "result": "You spend political capital to reset the relationship.",
+          "byRole": {
+            "president": "Repeal it and open talks.",
+            "quispe": "Demand repeal and offer talks in return.",
+            "okafor": "Demand repeal in court and in public.",
+            "ferreira": "Run the investigation that makes the decree untenable."
+          }
+        }
+      ],
+      "view": {
+        "president": "Your security chiefs want the decree. Your legal advisers warn that the extremist label will be read abroad.",
+        "quispe": "Organisers named as extremists can be arrested. Your people must decide whether to keep protesting.",
+        "okafor": "A counterterrorism label on protesters is a speech and assembly issue. You can challenge it in court or before the Commission.",
+        "ferreira": "The decree could cover reporters near the mine. You must decide how close to go and what to protect."
+      }
+    },
+    {
+      "id": "s7",
+      "tag": "Decision 5",
+      "title": "Across the border",
+      "text": "Several hundred Quillan families cross into neighbouring Marenco, which opens a camp. Marenco's government also uses the crisis to criticise Tamaris. A UN Special Rapporteur asks to visit. A Rapporteur can only visit with the state's consent, reports to the Human Rights Council, and cannot enforce anything. UNHCR can assist those who have crossed the border, but cannot decide Tamaris's policy.",
+      "choices": [
+        {
+          "text": "Accept a full visit with open access.",
+          "effects": {
+            "IL": 15,
+            "PS": -5,
+            "RP": 5
+          },
+          "flags": [
+            "full_visit"
+          ],
+          "result": "The report will be independent. Critics at home call it a surrender of sovereignty.",
+          "byRole": {
+            "president": "Invite the Rapporteur with full access.",
+            "quispe": "Prepare the community to testify to the Rapporteur.",
+            "okafor": "Prepare evidence for the Rapporteur.",
+            "ferreira": "Follow the visit and report it openly."
+          }
+        },
+        {
+          "text": "Offer a controlled visit.",
+          "effects": {
+            "IL": 5
+          },
+          "flags": [
+            "controlled_visit"
+          ],
+          "result": "The Rapporteur visits, and notes the limits in the report.",
+          "byRole": {
+            "president": "Offer a controlled visit.",
+            "quispe": "Accept a limited visit rather than none.",
+            "okafor": "Accept a limited visit and document its limits.",
+            "ferreira": "Report on the limits placed on the visit."
+          }
+        },
+        {
+          "text": "Refuse, citing sovereignty.",
+          "effects": {
+            "IL": -10,
+            "PS": 5
+          },
+          "flags": [
+            "visit_refused"
+          ],
+          "result": "Nationalists applaud. Foreign governments and rights groups do not.",
+          "byRole": {
+            "president": "Refuse, citing sovereignty.",
+            "quispe": "Boycott the visit, which you see as staged.",
+            "okafor": "Advise against joining a controlled visit.",
+            "ferreira": "Report on the refusal and what it hides."
+          }
+        }
+      ],
+      "view": {
+        "president": "A UN visit protects your standing abroad but exposes your record. Marenco will use anything it learns.",
+        "quispe": "A Rapporteur can hear your community directly. A UN report cannot stop a bulldozer.",
+        "okafor": "A visit gives you a channel for evidence. Its report will be persuasive and not binding.",
+        "ferreira": "A Rapporteur's visit is news. Whether you are allowed to accompany it is another matter."
+      }
+    },
+    {
+      "id": "s7b",
+      "tag": "Decision 5b",
+      "title": "The Security Council",
+      "cond": {
+        "any": [
+          "force_used",
+          "decree_extremists",
+          "visit_refused"
+        ]
+      },
+      "text": "After the violence, Marenco and several other states ask the UN Security Council to discuss the crisis. The Council can authorise sanctions or force, but any of its five permanent members can veto, and in this world two of them are major buyers of Tamaris's minerals. The Responsibility to Protect (R2P) is a political commitment that states made in 2005. It does not by itself authorise any action.",
+      "mirror": "Real Security Council action on mass atrocities has often been blocked by vetoes from permanent members, as in Syria. R2P's endorsement did not change who holds the veto.",
+      "choices": [
+        {
+          "text": "Press for Security Council action.",
+          "byRole": {
+            "president": "Lobby allies on the Council to block any measures against Tamaris.",
+            "quispe": "Press the Council to authorise measures to protect the Quillan.",
+            "okafor": "Brief Council members and press for an R2P discussion.",
+            "ferreira": "Report on which governments are blocking Council action."
+          },
+          "effects": {
+            "IL": 5,
+            "ES": -5
+          },
+          "flags": [
+            "council_push"
+          ],
+          "result": "The Council meets. Two permanent members make clear they will block any binding text."
+        },
+        {
+          "text": "Pursue targeted measures outside the Council.",
+          "byRole": {
+            "president": "Accept regional monitoring and targeted measures.",
+            "quispe": "Press for regional and targeted measures by a coalition of states.",
+            "okafor": "Press for targeted sanctions by a coalition outside the Council.",
+            "ferreira": "Investigate who profits from the minerals, to support targeted measures."
+          },
+          "effects": {
+            "IL": 5,
+            "ES": -5
+          },
+          "flags": [
+            "sanctions_coalition"
+          ],
+          "result": "A coalition of states acts without the Council. It is narrower and quicker, with weaker legal authority."
+        },
+        {
+          "text": "Keep the Council out of it.",
+          "byRole": {
+            "president": "Keep the Council out of it.",
+            "quispe": "Rely on the Quillan's own organisation.",
+            "okafor": "Stay focused on the courts.",
+            "ferreira": "Stay on the story at home."
+          },
+          "effects": {
+            "IL": -5
+          },
+          "flags": [
+            "council_absent"
+          ],
+          "result": "The crisis stays a national and regional matter."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "tag": "Decision 6",
+      "title": "The courts",
+      "text": "Domestic courts are slow and not fully independent. The Inter-American Commission can receive petitions and request precautionary measures, but groups normally must use domestic remedies first unless those are ineffective. Only afterwards can a case reach the Court. The ICC is not an option: Tamaris is not a party to the Rome Statute.",
+      "mirror": "In Yakye Axa v. Paraguay (2005) and Sawhoyamaxa v. Paraguay (2006), the Inter-American Court ruled on ancestral land claims. Its judgments are binding, but implementation by states has often been slow.",
+      "choices": [
+        {
+          "text": "Pursue the domestic courts.",
+          "effects": {
+            "RP": 5,
+            "PS": 5
+          },
+          "flags": [
+            "domestic_case"
+          ],
+          "result": "Progress is slow, but each filing is a public record.",
+          "byRole": {
+            "president": "Let the domestic courts take the case.",
+            "quispe": "File your claims in the domestic courts.",
+            "okafor": "Pursue the domestic courts first, as the Commission requires.",
+            "ferreira": "Follow the domestic case and keep it public."
+          }
+        },
+        {
+          "text": "Petition the Inter-American Commission and request precautionary measures.",
+          "cost": 1,
+          "effects": {
+            "RP": 10,
+            "IL": 10,
+            "ES": -5
+          },
+          "flags": [
+            "commission_petition"
+          ],
+          "result": "The case enters an international process. Results will take years.",
+          "byRole": {
+            "president": "Cooperate with the Commission's precautionary measures.",
+            "quispe": "Support a petition to the Commission.",
+            "okafor": "Petition the Commission and request precautionary measures.",
+            "ferreira": "Cover the Commission process and its limits."
+          }
+        },
+        {
+          "text": "Run a public media and boycott campaign instead.",
+          "effects": {
+            "IL": 10,
+            "PS": 5,
+            "ES": -5
+          },
+          "flags": [
+            "public_campaign"
+          ],
+          "result": "Pressure builds quickly, but without a legal ruling behind it.",
+          "byRole": {
+            "president": "Counter the campaign with your own public case.",
+            "quispe": "Run a public campaign and a boycott.",
+            "okafor": "Support a public campaign alongside the legal case.",
+            "ferreira": "Lead the public campaign with your reporting."
+          }
+        }
+      ],
+      "view": {
+        "president": "A case before the Commission raises questions you would rather settle at home. Domestic courts will not move quickly either.",
+        "quispe": "Your people cannot wait years. A court case takes years and a campaign takes weeks.",
+        "okafor": "This is your arena. The Commission expects domestic remedies to be tried first, and you know the exceptions.",
+        "ferreira": "Courts are slow. Your reporting can keep the case alive while it moves."
+      }
+    },
+    {
+      "id": "s9",
+      "tag": "Decision 7",
+      "title": "The negotiating table",
+      "text": "All sides sit down. Each proposal reflects a different idea of justice. Choose the framing you will push.",
+      "choices": [
+        {
+          "text": "Equal compensation for every displaced family (legal equality).",
+          "effects": {
+            "PS": 5,
+            "ES": -5
+          },
+          "flags": [
+            "justice_equality"
+          ],
+          "result": "Everyone is treated the same. The Quillan reply that their situation is not the same.",
+          "byRole": {
+            "president": "Offer equal compensation to every displaced family.",
+            "quispe": "Accept equal compensation as the fastest relief.",
+            "okafor": "Argue for equal compensation as a legal baseline.",
+            "ferreira": "Frame the debate around equal treatment."
+          }
+        },
+        {
+          "text": "Restore land titles and give the Quillan consent rights (equity and collective rights).",
+          "effects": {
+            "RP": 15,
+            "ES": -10
+          },
+          "flags": [
+            "justice_equity"
+          ],
+          "result": "Different circumstances get different remedies. The state and Aurelion resist.",
+          "byRole": {
+            "president": "Offer land-title restoration and consent rights.",
+            "quispe": "Demand land titles and consent rights for the Quillan.",
+            "okafor": "Argue for equity and collective rights in law.",
+            "ferreira": "Report on why equal treatment is not equal justice."
+          }
+        },
+        {
+          "text": "Ecological safeguards and benefit-sharing (ecological justice).",
+          "effects": {
+            "RP": 10,
+            "ES": -5,
+            "IL": 5
+          },
+          "flags": [
+            "justice_ecological"
+          ],
+          "result": "The land and future generations become parties to the deal, at least in principle.",
+          "byRole": {
+            "president": "Offer ecological safeguards and benefit-sharing.",
+            "quispe": "Propose that the land and future generations be protected.",
+            "okafor": "Argue for ecological safeguards in the settlement.",
+            "ferreira": "Report the environmental case."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9b",
+      "tag": "Decision 7b",
+      "title": "Who is at the table?",
+      "text": "The Quillan women's council has been left out of the talks. Do you push to include them?",
+      "choices": [
+        {
+          "text": "Yes, include them.",
+          "effects": {
+            "RP": 5,
+            "PS": -2
+          },
+          "flags": [
+            "women_included"
+          ],
+          "result": "Some elders object. The talks become more representative.",
+          "byRole": {
+            "president": "Invite the women's council to the table.",
+            "quispe": "Insist the women's council joins.",
+            "okafor": "Press for women's representation in the talks.",
+            "ferreira": "Report on who is missing from the table."
+          }
+        },
+        {
+          "text": "No, keep the talks as they are.",
+          "effects": {
+            "IL": -3
+          },
+          "flags": [
+            "women_excluded"
+          ],
+          "result": "The Rapporteur's report will later criticise the process.",
+          "byRole": {
+            "president": "Keep the talks as they are.",
+            "quispe": "Leave the talks as they are.",
+            "okafor": "Raise it later.",
+            "ferreira": "Do not make it an issue."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "tag": "Final decision",
+      "title": "The final decision",
+      "text": "The crisis comes to a head. Choose the outcome you will stand behind.",
+      "choices": [
+        {
+          "text": "Sign the settlement.",
+          "effects": {
+            "RP": 5,
+            "ES": 5
+          },
+          "flags": [
+            "final_sign"
+          ],
+          "result": "A deal is signed. Whether it holds is another question.",
+          "byRole": {
+            "president": "Sign the settlement.",
+            "quispe": "Accept the settlement.",
+            "okafor": "Recommend the settlement to your clients.",
+            "ferreira": "Report the settlement fairly."
+          }
+        },
+        {
+          "text": "Cancel the concession.",
+          "effects": {
+            "RP": 10,
+            "ES": -15
+          },
+          "flags": [
+            "final_cancel"
+          ],
+          "result": "The mine will not be built. The economy takes the hit.",
+          "byRole": {
+            "president": "Cancel the concession.",
+            "quispe": "Demand cancellation.",
+            "okafor": "Argue for cancellation.",
+            "ferreira": "Report the case for cancellation."
+          }
+        },
+        {
+          "text": "Proceed with the mine and defer the rest.",
+          "effects": {
+            "ES": 10,
+            "RP": -10
+          },
+          "flags": [
+            "final_proceed"
+          ],
+          "result": "The mine proceeds. Grievances remain.",
+          "byRole": {
+            "president": "Proceed with the mine and defer the rest.",
+            "quispe": "Accept the mine in return for guarantees later.",
+            "okafor": "Accept the mine and keep litigating.",
+            "ferreira": "Report on the mine going ahead."
+          }
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "title": "The Sanctions Spiral",
+      "text": "Force, an extremist label and a collapse in standing bring foreign pressure that lands hardest on civilians.",
+      "cond": {
+        "all": [
+          "force_used",
+          "decree_extremists"
+        ],
+        "ind": {
+          "IL": "<=25"
+        }
+      }
+    },
+    {
+      "title": "Development at Any Cost",
+      "text": "The economy grows and the highlands are cleared. Society is quieter, and less free.",
+      "cond": {
+        "ind": {
+          "ES": ">=65",
+          "RP": "<35"
+        }
+      }
+    },
+    {
+      "title": "The People's Victory",
+      "text": "The mine is cancelled and the Quillan keep their land. The country pays for it in jobs and revenue.",
+      "cond": {
+        "all": [
+          "final_cancel"
+        ],
+        "ind": {
+          "RP": ">=65",
+          "ES": "<40"
+        }
+      }
+    },
+    {
+      "title": "Corporate Reckoning",
+      "text": "Litigation abroad and a supply-chain scandal force Aurelion out of Tamaris. Investors write off the project and workers receive a settlement. The concession ends in the courts, not at the negotiating table.",
+      "cond": {
+        "all": [
+          "corporate_suit"
+        ],
+        "ind": {
+          "RP": ">=50"
+        }
+      }
+    },
+    {
+      "title": "The Negotiated Settlement",
+      "text": "A shared-benefit deal is signed after real consultation. It is fragile, but it is a deal that both sides helped write.",
+      "cond": {
+        "all": [
+          "final_sign"
+        ],
+        "any": [
+          "consultation_demanded",
+          "dialogue_open"
+        ],
+        "ind": {
+          "RP": ">=50",
+          "ES": ">=40"
+        }
+      }
+    },
+    {
+      "title": "Justice Delayed",
+      "text": "The petition to the Commission outlasts the crisis. A ruling comes years later, and the remedy is partial.",
+      "cond": {
+        "all": [
+          "commission_petition"
+        ],
+        "ind": {
+          "RP": [
+            ">=40",
+            "<=60"
+          ]
+        }
+      }
+    },
+    {
+      "title": "Intervention Stalemate",
+      "text": "The Security Council debates and cannot act. Permanent members with interests in the minerals block measures, and the crisis continues while outside powers argue.",
+      "cond": {
+        "all": [
+          "council_push"
+        ],
+        "ind": {
+          "RP": "<50"
+        }
+      }
+    },
+    {
+      "title": "Pyrrhic Peace",
+      "text": "The violence ends, but the grievances are unresolved. Everyone knows this is not the last chapter.",
+      "cond": null
+    }
+  ],
+  "mirrors": [
+    [
+      "Concession without consultation",
+      "Saramaka People v. Suriname (Inter-American Court, 2007)",
+      "The Court examined concessions on tribal land granted without consultation."
+    ],
+    [
+      "Duty to consult before resource projects",
+      "Sarayaku v. Ecuador (2012)",
+      "The Court held the state responsible for failing to consult before oil concessions."
+    ],
+    [
+      "Ancestral land claims",
+      "Yakye Axa v. Paraguay (2005); Sawhoyamaxa v. Paraguay (2006)",
+      "Judgments are binding, but implementation can be slow."
+    ],
+    [
+      "Forced labour in supply chains",
+      "Corporate due-diligence debates",
+      "Who is responsible: the company, the subcontractor or the state?"
+    ],
+    [
+      "Special Rapporteur visits",
+      "UN country visits",
+      "Visits depend on state consent, and reports have no enforcement power."
+    ],
+    [
+      "Council action blocked",
+      "Security Council vetoes in Syria and the limits of R2P",
+      "R2P is a commitment, and the veto still decides."
+    ]
+  ],
+  "prompts": [
+    "To what extent should collective rights take priority over national development?",
+    "Evaluate the effectiveness of regional human rights courts compared with UN bodies.",
+    "Which conception of justice best resolves the Tamaris crisis, and why might others disagree?"
+  ]
+}
