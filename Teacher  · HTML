@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bedrock: class comparison and ranking</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="top"><span class="brand">Bedrock</span><nav><a href="index.html" style="color:var(--dim)">Back to the game</a></nav></header>
+<main id="app" class="in" style="opacity:1">
+<h1>Class comparison and ranking</h1>
+<p>Paste your students' class codes, one per line. Everything is decoded in this browser. Nothing is uploaded, and codes contain no names.</p>
+<textarea id="codes" aria-label="Class codes" placeholder="Paste codes here"></textarea>
+<p class="note"><b>How the outcome score works.</b> It runs from 0 to 100 and combines how well the role's own goals went (50 percent), the weakest meter (30 percent) and how balanced the meters are (20 percent). In Level 4 a hidden evidence-quality meter counts for 20 percent, with goals 40, weakest meter 25 and balance 15. It shows how choices fared in the game's model of the crisis. It does not say a choice was morally right. To reward reasoning, enter a teacher mark from 0 to 10 for a student's written justification, and it counts for 30 percent of the combined score.</p>
+<p><label><input type="checkbox" id="byrole"> Rank within each role (roles face different trade-offs)</label></p>
+<button id="go" class="go" type="button">Decode</button>
+<button id="csv" class="go alt" type="button" hidden>Download as CSV</button>
+<div id="out"></div>
+</main>
+<script src="js/teacher.js"></script>
+</body>
+</html>
