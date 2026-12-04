@@ -1,0 +1,1224 @@
+{
+  "title": "The Aggression Files",
+  "pc": 4,
+  "intro": "Russia and Ukraine, based on the real record. This war is ongoing and many legal processes are unfinished. Facts are accurate as of 2 December 2026. Each scene tells you what Russia says, what Ukraine says and what independent bodies found. Russia denies war crimes, calls the war a special military operation and rejects the ICC's jurisdiction. Roles are types, not real people, and no one plays a commander. Content note: this level discusses attacks on civilians and the removal of children, without graphic detail. You can skip any scene.",
+  "indicators": [
+    {
+      "k": "PI",
+      "n": "Political Influence"
+    },
+    {
+      "k": "PS",
+      "n": "Public Support"
+    },
+    {
+      "k": "IL",
+      "n": "International Legitimacy"
+    },
+    {
+      "k": "RP",
+      "n": "Rights Protection"
+    },
+    {
+      "k": "ES",
+      "n": "Economic Stability"
+    },
+    {
+      "k": "DR",
+      "n": "Diplomatic Relations"
+    },
+    {
+      "k": "JA",
+      "n": "Justice and Accountability"
+    }
+  ],
+  "roles": [
+    {
+      "id": "inv",
+      "name": "Ukrainian war-crimes investigator",
+      "desc": "You build national prosecutions and gather evidence. You cannot arrest people who are outside your reach.",
+      "goals": [
+        "JA",
+        "RP"
+      ]
+    },
+    {
+      "id": "icc",
+      "name": "ICC prosecutor's analyst",
+      "desc": "You build cases for the Court. The Court has no police force and relies on states.",
+      "goals": [
+        "JA",
+        "IL"
+      ]
+    },
+    {
+      "id": "eu",
+      "name": "European diplomat",
+      "desc": "You work on sanctions, the Council of Europe and the tribunal track. Your coalition depends on many governments.",
+      "goals": [
+        "DR",
+        "IL"
+      ]
+    },
+    {
+      "id": "nam",
+      "name": "UN delegate of a non-aligned state",
+      "desc": "You vote and negotiate for a state with trade ties on several sides. You hear the double-standards charge first-hand.",
+      "goals": [
+        "DR",
+        "PI"
+      ]
+    },
+    {
+      "id": "hum",
+      "name": "Humanitarian coordinator",
+      "desc": "You run aid operations. You need access and funding, and you cannot take sides without risking both.",
+      "goals": [
+        "RP",
+        "ES"
+      ]
+    },
+    {
+      "id": "osint",
+      "name": "Open-source investigator",
+      "desc": "You verify events from imagery and public material. Your credibility is your only asset.",
+      "goals": [
+        "JA",
+        "IL"
+      ]
+    },
+    {
+      "id": "comp",
+      "name": "Sanctions-compliance officer",
+      "desc": "You keep an international company within the law. You see the paperwork behind every political decision.",
+      "goals": [
+        "ES",
+        "DR"
+      ]
+    },
+    {
+      "id": "fam",
+      "name": "Ukrainian family advocate",
+      "desc": "You work to bring deported children home. You can document, campaign and negotiate, but you cannot compel anyone.",
+      "goals": [
+        "RP",
+        "PS"
+      ]
+    }
+  ],
+  "collapse": [
+    {
+      "id": "iso",
+      "title": "Isolated accountability",
+      "text": "Your coalition prosecutes loudly but has almost no partners left.",
+      "ind": {
+        "JA": ">=80",
+        "DR": "<=25"
+      },
+      "effects": {
+        "PI": -15,
+        "ES": -10
+      }
+    },
+    {
+      "id": "deal",
+      "title": "Deal without justice",
+      "text": "Agreement came easily because accountability was dropped. Legitimacy suffers.",
+      "ind": {
+        "DR": ">=80",
+        "JA": "<=25"
+      },
+      "effects": {
+        "IL": -15,
+        "RP": -10
+      }
+    },
+    {
+      "id": "fatigue",
+      "title": "Sanctions fatigue",
+      "text": "Economic strain and weak public support erode your allies' resolve.",
+      "ind": {
+        "ES": ">=80",
+        "PS": "<=25"
+      },
+      "effects": {
+        "DR": -15
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "tag": "Real",
+      "title": "Before February 2022",
+      "text": "Since 2014, after Russia took Crimea and fighting began in Donbas, UN bodies and human rights groups had been documenting violations. On 24 February 2022 Russia launched a full-scale invasion. Ukraine calls it aggression. Russia calls it a special military operation."
+    },
+    {
+      "id": "s2",
+      "tag": "Decision 1: the veto",
+      "title": "The veto",
+      "text": "On 25 February 2022 the Security Council voted on a draft resolution deploring the invasion. It received 11 votes in favour, 1 against (Russia, which holds a veto) and 3 abstentions. It failed. A veto blocks Council action, but not every UN body.",
+      "choices": [
+        {
+          "text": "Use the procedural route: press for an emergency special session of the General Assembly.",
+          "effects": {
+            "IL": 10,
+            "DR": -5,
+            "PI": 5
+          },
+          "flags": [
+            "ga_route"
+          ],
+          "result": "The Council hands the matter to the Assembly, where no one holds a veto.",
+          "byRole": {
+            "inv": "Document first and back the General Assembly route.",
+            "icc": "Back the General Assembly route while the Court builds its case.",
+            "eu": "Press for an emergency special session of the General Assembly.",
+            "nam": "Support the Assembly route, since no one holds a veto there.",
+            "hum": "Back the Assembly route, so aid access is discussed openly.",
+            "osint": "Publish verified evidence to support the Assembly route.",
+            "comp": "Prepare for sanctions that the Assembly route may support.",
+            "fam": "Ask the Assembly to take up the case of separated families."
+          }
+        },
+        {
+          "text": "Press for a vote anyway to isolate Russia on the record.",
+          "effects": {
+            "IL": 5,
+            "DR": -10
+          },
+          "flags": [
+            "record_vote"
+          ],
+          "result": "Positions are on the record. Relations harden.",
+          "byRole": {
+            "inv": "Support a vote that puts positions on the record.",
+            "icc": "Support a vote even if it fails, for the record.",
+            "eu": "Press for a vote anyway to isolate Russia on the record.",
+            "nam": "Back a recorded vote, despite your own trade ties.",
+            "hum": "Support the recorded vote, accepting a risk to access.",
+            "osint": "Publish who voted how, with sources.",
+            "comp": "Plan for hardened positions and tighter sanctions.",
+            "fam": "Support the recorded vote for the families' sake."
+          }
+        },
+        {
+          "text": "Hold back to keep channels open with Moscow.",
+          "effects": {
+            "DR": 5,
+            "IL": -10,
+            "JA": -5
+          },
+          "flags": [
+            "quiet_channel"
+          ],
+          "result": "A channel stays open. Your credibility on principle takes a hit.",
+          "byRole": {
+            "inv": "Keep working quietly and avoid public positions.",
+            "icc": "Keep the Court's work out of the diplomatic dispute.",
+            "eu": "Hold back to keep channels open with Moscow.",
+            "nam": "Hold back and keep channels open with all sides.",
+            "hum": "Hold back to protect humanitarian access.",
+            "osint": "Hold your findings back to avoid taking a side.",
+            "comp": "Hold back and wait for clear rules.",
+            "fam": "Hold back and ask quietly for help."
+          }
+        }
+      ],
+      "view": {
+        "inv": "You are collecting evidence in the first days. A vote in New York will not change what you must document.",
+        "icc": "A Council referral is closed. Your route is through states that refer the situation.",
+        "eu": "You can draft and lobby. Whether a vote happens is up to others, and you know the result.",
+        "nam": "You will be pressed to take a side. Your state has trade ties and interests all around.",
+        "hum": "You need access and funding. Public positions at the Council can help or hurt both.",
+        "osint": "You can show events as they happen. Your credibility depends on what you check.",
+        "comp": "Sanctions are being prepared. You must interpret the first rules before they are final.",
+        "fam": "Families are separated in the first days. You are searching, not voting."
+      }
+    },
+    {
+      "id": "s3",
+      "tag": "Decision 2: the General Assembly",
+      "title": "The General Assembly and the Human Rights Council",
+      "text": "On 2 March 2022 resolution ES-11/1 passed with 141 votes in favour, 5 against and 35 abstentions. It is not legally binding, but it reflects opinion. On 7 April 2022 the Assembly suspended Russia from the UN Human Rights Council by 93 to 24, with 58 abstentions. Many large states abstained.",
+      "choices": [
+        {
+          "text": "Build the widest majority possible by softening the language.",
+          "effects": {
+            "IL": 5,
+            "DR": 10,
+            "JA": -5
+          },
+          "flags": [
+            "wide_majority"
+          ],
+          "result": "More states sign on to a weaker text.",
+          "byRole": {
+            "inv": "Back a broad text, even if softer.",
+            "icc": "Support a broad majority with softer language.",
+            "eu": "Build the widest majority by softening the language.",
+            "nam": "Back a broad text that many states can sign.",
+            "hum": "Back a broad text that keeps humanitarian channels open.",
+            "osint": "Accept softer language so more states join.",
+            "comp": "Back a broad text that keeps the rules predictable.",
+            "fam": "Back a broad text, though it says little about children."
+          }
+        },
+        {
+          "text": "Push stronger language to keep the principle clear.",
+          "effects": {
+            "JA": 5,
+            "IL": 5,
+            "DR": -10
+          },
+          "flags": [
+            "strong_language"
+          ],
+          "result": "The text is clear and the majority is smaller.",
+          "byRole": {
+            "inv": "Press for stronger language.",
+            "icc": "Press for clear language on the crimes.",
+            "eu": "Push stronger language to keep the principle clear.",
+            "nam": "Argue for stronger language on principle.",
+            "hum": "Push for stronger language on protecting civilians.",
+            "osint": "Push for language that follows the evidence.",
+            "comp": "Push for strong language, accepting tighter sanctions.",
+            "fam": "Push for language that names the removal of children."
+          }
+        },
+        {
+          "text": "Pursue concrete steps: monitoring, commissions and evidence collection.",
+          "effects": {
+            "JA": 10,
+            "RP": 5,
+            "DR": -5
+          },
+          "flags": [
+            "mechanism_building"
+          ],
+          "result": "You turn votes into machinery that can outlast the news cycle.",
+          "byRole": {
+            "inv": "Turn the votes into monitoring and evidence collection.",
+            "icc": "Support monitoring and evidence-collection bodies.",
+            "eu": "Pursue concrete mechanisms: monitoring, commissions, evidence.",
+            "nam": "Support practical mechanisms over statements.",
+            "hum": "Support monitoring that protects civilians and aid.",
+            "osint": "Feed monitoring bodies with verified evidence.",
+            "comp": "Support mechanisms that clarify legal exposure.",
+            "fam": "Support mechanisms that record each child's case."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "tag": "Decision 3: evidence",
+      "title": "What can be proved",
+      "text": "Source A (UN and NGO findings): patterns of attacks on civilians and civilian infrastructure, documented through interviews and imagery.<br>Source B (Russian government statements): denies targeting civilians and calls reports fabricated.<br>Source C (social media): unverified clips with disputed dates and locations.",
+      "verify": "Source A's most serious claims are corroborated by several independent sources and imagery. Source B gives no independent evidence for its denial. Source C contains some authentic clips and some recycled or mislabelled ones, so no claim should rest on it alone.",
+      "choices": [
+        {
+          "text": "Publish quickly to build pressure.",
+          "effects": {
+            "IL": 10
+          },
+          "flags": [
+            "fast_publication"
+          ],
+          "result": "Pressure builds. One error in the batch would damage everything you publish later.",
+          "byRole": {
+            "inv": "Release findings quickly to build pressure.",
+            "icc": "Let partners publish early, and manage the risk to the case.",
+            "eu": "Back fast publication to build pressure.",
+            "nam": "Back early publication, and cite the sources.",
+            "hum": "Share what you have seen with the press.",
+            "osint": "Publish quickly to build pressure.",
+            "comp": "Act on the early public reports.",
+            "fam": "Publish the families' accounts quickly."
+          }
+        },
+        {
+          "text": "Verify and archive for courts: chain of custody and witnesses.",
+          "effects": {
+            "JA": 15,
+            "PS": -5
+          },
+          "flags": [
+            "court_ready_evidence"
+          ],
+          "result": "Slower and less visible, but usable in court.",
+          "byRole": {
+            "inv": "Verify and archive for prosecution: chain of custody and witnesses.",
+            "icc": "Insist on verified, court-ready evidence.",
+            "eu": "Fund verification and archives for courts.",
+            "nam": "Ask for verified evidence before taking positions.",
+            "hum": "Record what you see in a form courts can use.",
+            "osint": "Verify and archive for court, with chain of custody.",
+            "comp": "Wait for verified findings before acting.",
+            "fam": "Record each family's account in a form courts can use."
+          }
+        },
+        {
+          "text": "Share selectively with investigators and wait.",
+          "effects": {
+            "JA": 10,
+            "PI": -5
+          },
+          "result": "Investigators have what they need. The public does not.",
+          "byRole": {
+            "inv": "Share selectively with investigators and wait.",
+            "icc": "Receive evidence privately and build the case.",
+            "eu": "Share findings privately with investigators.",
+            "nam": "Keep your own counsel until the facts are clear.",
+            "hum": "Share what you have seen only with investigators.",
+            "osint": "Share selectively with investigators and wait.",
+            "comp": "Share concerns only with regulators.",
+            "fam": "Share accounts only with investigators."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "tag": "Decision 4: the ICC",
+      "title": "The ICC opens a case",
+      "text": "On 2 March 2022 the ICC Prosecutor opened an investigation into the situation in Ukraine after 43 states referred it. The Court can investigate war crimes, crimes against humanity and genocide there. It cannot currently examine the crime of aggression in this case because of jurisdictional limits on that crime.",
+      "choices": [
+        {
+          "text": "Back the ICC fully with funds, evidence and political cover.",
+          "effects": {
+            "JA": 10,
+            "IL": 5,
+            "DR": -5
+          },
+          "flags": [
+            "icc_backing"
+          ],
+          "result": "The Court is better equipped. Moscow notes who supported it.",
+          "byRole": {
+            "inv": "Back the ICC fully with evidence.",
+            "icc": "Press ahead with every line of inquiry.",
+            "eu": "Back the ICC with funds, evidence and political cover.",
+            "nam": "Support the Court, and ask that it be applied evenly.",
+            "hum": "Support the Court without compromising neutrality.",
+            "osint": "Give the ICC your verified material.",
+            "comp": "Back the Court and tighten internal compliance.",
+            "fam": "Give the ICC your records on the children."
+          }
+        },
+        {
+          "text": "Back it, but manage relations with Russia and avoid loud statements.",
+          "effects": {
+            "JA": 5,
+            "DR": 5
+          },
+          "result": "Support is real but quiet.",
+          "byRole": {
+            "inv": "Support the ICC, quietly.",
+            "icc": "Work steadily and avoid political noise.",
+            "eu": "Back it, but manage relations with Russia.",
+            "nam": "Support the Court in principle, quietly.",
+            "hum": "Support the Court quietly, to protect access.",
+            "osint": "Share material with the Court, without publicity.",
+            "comp": "Support the Court quietly while managing exposure.",
+            "fam": "Support the Court quietly, while negotiating returns."
+          }
+        },
+        {
+          "text": "Prioritise national courts and other routes.",
+          "effects": {
+            "JA": 5,
+            "PI": 5,
+            "IL": -5
+          },
+          "flags": [
+            "national_courts"
+          ],
+          "result": "You build capacity at home. The ICC feels less supported.",
+          "byRole": {
+            "inv": "Prioritise national courts and other routes.",
+            "icc": "Support national prosecutions as well as the Court.",
+            "eu": "Prioritise national courts and other routes.",
+            "nam": "Favour national courts over a distant Court.",
+            "hum": "Leave courts to others and focus on aid.",
+            "osint": "Give your material to national investigators first.",
+            "comp": "Focus on your national legal duties.",
+            "fam": "Pursue cases in national courts first."
+          }
+        }
+      ],
+      "view": {
+        "inv": "The Court's work and yours overlap. You decide whether to share, and how.",
+        "icc": "This is your case. The investigation covers war crimes and crimes against humanity, not aggression.",
+        "eu": "You can fund and back it. You also know your partners disagree on how far to go.",
+        "nam": "You wonder whether the Court treats all conflicts alike. Your answer matters at home.",
+        "hum": "The Court's work can affect your access. Neutrality is your protection.",
+        "osint": "Your verified material may be useful to the Court, if the chain of custody holds.",
+        "comp": "Court-related measures may reach your company. You track the legal changes.",
+        "fam": "The Court's focus on children matters to you. You want results, not statements."
+      }
+    },
+    {
+      "id": "s6",
+      "tag": "Decision 5: warrants",
+      "title": "Warrants and their limits",
+      "text": "On 17 March 2023 ICC judges issued arrest warrants for President Putin and the Russian children's rights commissioner over alleged unlawful deportation and transfer of children. Further warrants followed in March 2024, including for Sergei Kobylash. Russia rejects the ICC's authority. In October 2026 Russia reportedly sentenced current and former ICC judges in absentia. Analysts also report heavy US pressure on the Court. A warrant works only if a state arrests the person.",
+      "choices": [
+        {
+          "text": "Publicly defend the Court and its judges.",
+          "effects": {
+            "JA": 10,
+            "IL": 5,
+            "DR": -10
+          },
+          "flags": [
+            "defend_icc"
+          ],
+          "result": "The Court has public allies. Some of them pay for it.",
+          "byRole": {
+            "inv": "Publicly defend the Court and its judges.",
+            "icc": "Stand publicly behind the judges' decisions.",
+            "eu": "Publicly defend the Court and its judges.",
+            "nam": "Defend the Court's independence in public.",
+            "hum": "Defend the Court in public, accepting the risk to access.",
+            "osint": "Publicly defend the evidence behind the warrants.",
+            "comp": "Back the Court openly, accepting the reputational risk.",
+            "fam": "Welcome the warrants publicly."
+          }
+        },
+        {
+          "text": "Quietly reinforce the Court: security for staff and legal support.",
+          "effects": {
+            "JA": 5
+          },
+          "result": "Practical help that few people will see.",
+          "byRole": {
+            "inv": "Quietly reinforce the Court: security and legal support.",
+            "icc": "Quietly reinforce staff security and legal support.",
+            "eu": "Quietly reinforce the Court with security and legal help.",
+            "nam": "Support the Court's independence quietly.",
+            "hum": "Support quietly and stay neutral in public.",
+            "osint": "Support the case quietly.",
+            "comp": "Quietly review your company's exposure.",
+            "fam": "Welcome the warrants quietly and keep negotiating."
+          }
+        },
+        {
+          "text": "Keep your distance to avoid being targeted.",
+          "effects": {
+            "DR": 10,
+            "JA": -10,
+            "IL": -10
+          },
+          "flags": [
+            "icc_distance"
+          ],
+          "result": "You avoid exposure. The Court has fewer defenders.",
+          "byRole": {
+            "inv": "Keep your distance to avoid being targeted.",
+            "icc": "Avoid the political dispute over warrants.",
+            "eu": "Keep your distance from the Court.",
+            "nam": "Keep your distance and stay neutral.",
+            "hum": "Keep clear of the warrants to protect access.",
+            "osint": "Keep your distance from the warrants debate.",
+            "comp": "Keep your distance to avoid exposure.",
+            "fam": "Say little about the warrants, to protect negotiations."
+          }
+        }
+      ],
+      "view": {
+        "inv": "Warrants matter only if the person travels. Your national warrants can be issued at home.",
+        "icc": "The judges have acted. Your case now depends on states willing to arrest.",
+        "eu": "You decide whether your governments enforce warrants and how loudly they defend the Court.",
+        "nam": "Some of your partners value ties with Moscow. You must decide how to treat the Court.",
+        "hum": "Warrants can complicate negotiations you rely on for access.",
+        "osint": "Your material supported the case. The decisions are now in the judges' hands.",
+        "comp": "Warrants and sanctions raise reputational questions for your company.",
+        "fam": "A warrant over the deportation of children is formal recognition of your case. It does not bring children home."
+      }
+    },
+    {
+      "id": "s7",
+      "tag": "Decision 6: the aggression gap",
+      "title": "The aggression gap",
+      "text": "Because the ICC cannot reach aggression in this case, Ukraine and the Council of Europe signed an agreement on 25 June 2025 to create a Special Tribunal for the Crime of Aggression. On 15 May 2026, 36 states and the EU adopted an agreement to set up its management committee, and the Netherlands has offered to host it. As of the latest official updates found, it was still being set up. Two design questions are contested: whether senior officials may be tried in absentia, and how to treat head-of-state immunity.",
+      "choices": [
+        {
+          "text": "Support the broadest possible mandate.",
+          "effects": {
+            "JA": 15,
+            "DR": -10,
+            "PI": -5
+          },
+          "flags": [
+            "broad_tribunal"
+          ],
+          "result": "The mandate is ambitious. Fewer states are willing to join.",
+          "byRole": {
+            "inv": "Back the broadest possible mandate.",
+            "icc": "Support the broadest possible mandate for the tribunal.",
+            "eu": "Support the broadest possible mandate.",
+            "nam": "Back a broad mandate only if it applies evenly.",
+            "hum": "Support the broadest mandate, and leave it to others.",
+            "osint": "Support the broadest mandate and supply evidence.",
+            "comp": "Prepare for the broadest possible mandate.",
+            "fam": "Support the broadest mandate, with children's cases included."
+          }
+        },
+        {
+          "text": "Support a narrower design that more states will join.",
+          "effects": {
+            "JA": 5,
+            "DR": 10,
+            "IL": 5
+          },
+          "flags": [
+            "narrow_tribunal"
+          ],
+          "result": "More states sign on, with less reach.",
+          "byRole": {
+            "inv": "Support a narrower design more states will join.",
+            "icc": "Support a narrower design that more states join.",
+            "eu": "Support a narrower design that more states will join.",
+            "nam": "Back a narrower design that more states will join.",
+            "hum": "Back a narrower design that avoids new political fights.",
+            "osint": "Back a narrower design and supply evidence anyway.",
+            "comp": "Plan for a narrower tribunal.",
+            "fam": "Back a narrower design that can start sooner."
+          }
+        },
+        {
+          "text": "Focus on other courts first.",
+          "effects": {
+            "PI": 5
+          },
+          "result": "You spend your effort elsewhere.",
+          "byRole": {
+            "inv": "Focus on other courts first.",
+            "icc": "Focus on the Court's own cases first.",
+            "eu": "Focus on other courts first.",
+            "nam": "Leave the tribunal and focus on other priorities.",
+            "hum": "Leave the tribunal to others.",
+            "osint": "Focus on feeding other courts first.",
+            "comp": "Leave the tribunal to others.",
+            "fam": "Focus on courts that can act now."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "tag": "Decision 7: the World Court",
+      "title": "The World Court",
+      "text": "Ukraine filed two ICJ cases. In the first, on financing of terrorism and racial discrimination, the Court ruled on 31 January 2024 that Russia had violated one article of each treaty and rejected most of Ukraine's claims, including some regarding Crimea. In the second, under the Genocide Convention, the Court delivered a preliminary-objections judgment on 2 February 2024 and allowed the case to continue on a narrowed basis. On 5 December 2025 it admitted Russian counter-claims against Ukraine by 11 votes to 4. The case is pending, with 32 states intervening. An ICJ case judges state responsibility under specific treaties, not the legality of the invasion as a whole.",
+      "choices": [
+        {
+          "text": "Keep investing in litigation as one track among several.",
+          "effects": {
+            "JA": 10,
+            "ES": -5
+          },
+          "flags": [
+            "icj_track"
+          ],
+          "result": "The track stays open, at a steady cost.",
+          "byRole": {
+            "inv": "Keep supporting litigation as one track among several.",
+            "icc": "Treat the ICJ as one track beside the Court.",
+            "eu": "Keep investing in litigation as one track among several.",
+            "nam": "Support the ICJ route as an even-handed forum.",
+            "hum": "Support litigation while keeping neutrality.",
+            "osint": "Keep supplying evidence for litigation.",
+            "comp": "Track the cases and their sanctions consequences.",
+            "fam": "Back the ICJ cases and add the children's cases."
+          }
+        },
+        {
+          "text": "Accept limited gains and shift resources elsewhere.",
+          "effects": {
+            "ES": 5,
+            "JA": -5
+          },
+          "result": "You save resources and lose a lever.",
+          "byRole": {
+            "inv": "Accept limited gains and shift resources elsewhere.",
+            "icc": "Accept the ICJ's limits and focus on the Court.",
+            "eu": "Accept limited gains and shift resources.",
+            "nam": "Accept the limits and shift your attention.",
+            "hum": "Accept the limits and focus on aid.",
+            "osint": "Accept the limits and shift your effort.",
+            "comp": "Accept the limits and focus on compliance.",
+            "fam": "Accept the limits and focus on returns."
+          }
+        },
+        {
+          "text": "Use the rulings for diplomacy by citing the narrow findings in negotiations.",
+          "effects": {
+            "DR": 5,
+            "IL": 5
+          },
+          "result": "The rulings give you something concrete to cite.",
+          "byRole": {
+            "inv": "Use the rulings to support negotiations.",
+            "icc": "Cite the narrow findings in negotiations.",
+            "eu": "Use the rulings for diplomacy, citing the narrow findings.",
+            "nam": "Cite the rulings as neutral ground in negotiations.",
+            "hum": "Cite the rulings when negotiating access.",
+            "osint": "Cite the rulings alongside your evidence.",
+            "comp": "Cite the rulings when advising on risk.",
+            "fam": "Cite the rulings when negotiating returns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "tag": "Decision 8: compensation",
+      "title": "Who pays?",
+      "text": "A Register of Damage was set up in 2023 under the Council of Europe. By October 2026 it had received over 180,000 claims, with about 58,000 formally registered. A convention creating an International Claims Commission was signed on 16 December 2025 and published in the EU's official journal in June 2026. How to fund payments is still undecided, and the possible use of immobilised Russian state assets remains under discussion.",
+      "choices": [
+        {
+          "text": "Repurpose the immobilised assets for compensation.",
+          "effects": {
+            "JA": 15,
+            "ES": -10,
+            "DR": -10
+          },
+          "flags": [
+            "assets_repurposed"
+          ],
+          "result": "Victims have a funding source. The legal and financial-market risks are yours.",
+          "byRole": {
+            "inv": "Back using the immobilised assets for compensation.",
+            "icc": "Welcome compensation from the immobilised assets.",
+            "eu": "Repurpose the immobilised assets for compensation.",
+            "nam": "Accept repurposing only with legal safeguards.",
+            "hum": "Back using assets for recovery.",
+            "osint": "Back using assets and provide damage evidence.",
+            "comp": "Prepare for repurposed assets and the legal fallout.",
+            "fam": "Back using assets for the families' claims."
+          }
+        },
+        {
+          "text": "Use only the income from the assets.",
+          "effects": {
+            "JA": 5,
+            "ES": -5,
+            "DR": 5
+          },
+          "flags": [
+            "assets_income_only"
+          ],
+          "result": "A cautious step that keeps allies together and pays less.",
+          "byRole": {
+            "inv": "Support using only the income from the assets.",
+            "icc": "Support the cautious, income-only approach.",
+            "eu": "Use only the income from the assets.",
+            "nam": "Back the income-only approach as the safer precedent.",
+            "hum": "Back income from assets for recovery.",
+            "osint": "Support the cautious approach.",
+            "comp": "Back the income-only approach as lower risk.",
+            "fam": "Back the income-only approach, though it pays less."
+          }
+        },
+        {
+          "text": "Rely on voluntary contributions.",
+          "effects": {
+            "ES": -5,
+            "JA": -5,
+            "DR": 10
+          },
+          "flags": [
+            "voluntary_funding"
+          ],
+          "result": "Relations are easy. Compensation is uncertain.",
+          "byRole": {
+            "inv": "Rely on voluntary contributions.",
+            "icc": "Leave funding to voluntary contributions.",
+            "eu": "Rely on voluntary contributions.",
+            "nam": "Back voluntary contributions.",
+            "hum": "Rely on voluntary donors.",
+            "osint": "Support voluntary funding.",
+            "comp": "Plan for voluntary funding.",
+            "fam": "Accept voluntary funding, however uncertain."
+          }
+        }
+      ],
+      "view": {
+        "inv": "Compensation needs evidence of each loss. You hold part of that evidence.",
+        "icc": "Reparations at the ICC are a separate process. This claims system is outside your Court.",
+        "eu": "You decide how your governments treat the immobilised assets and how much legal risk to accept.",
+        "nam": "Using assets this way could set a precedent that affects your own reserves.",
+        "hum": "Recovery needs money now. A claims process pays much later.",
+        "osint": "Damage assessments depend on verified imagery. You can help by documenting.",
+        "comp": "Asset decisions change the legal environment for every international firm.",
+        "fam": "You want your families registered as claimants. Whether payment ever comes is uncertain."
+      }
+    },
+    {
+      "id": "s10",
+      "tag": "Decision 9: sanctions",
+      "title": "Sanctions",
+      "text": "Sanctions are one of the main tools used against Russia, but they affect companies, third countries and sometimes civilians.",
+      "choices": [
+        {
+          "text": "Expand and strictly enforce them.",
+          "effects": {
+            "IL": 5,
+            "JA": 5,
+            "ES": -10,
+            "PS": -5
+          },
+          "flags": [
+            "sanctions_expand"
+          ],
+          "result": "Pressure rises, and so do the costs at home and abroad.",
+          "byRole": {
+            "inv": "Back expanded and strictly enforced sanctions.",
+            "icc": "Back expanded sanctions.",
+            "eu": "Expand and strictly enforce sanctions.",
+            "nam": "Accept expanded sanctions, with exemptions for your state.",
+            "hum": "Accept expansion but press for exemptions.",
+            "osint": "Provide evidence to support expanded sanctions.",
+            "comp": "Enforce expanded sanctions strictly inside your company.",
+            "fam": "Back expanded sanctions."
+          }
+        },
+        {
+          "text": "Target them narrowly: named individuals and sectors, with clear exemptions.",
+          "effects": {
+            "RP": 5,
+            "ES": -5,
+            "DR": 5
+          },
+          "flags": [
+            "sanctions_targeted"
+          ],
+          "result": "Effects on civilians are reduced, and so is the pressure.",
+          "byRole": {
+            "inv": "Support narrow, targeted sanctions.",
+            "icc": "Support targeted sanctions on named individuals.",
+            "eu": "Target sanctions narrowly, with clear exemptions.",
+            "nam": "Back narrow sanctions with clear exemptions.",
+            "hum": "Press for narrow sanctions and clear humanitarian exemptions.",
+            "osint": "Support targeted sanctions with verified lists.",
+            "comp": "Apply targeted sanctions with careful exemptions.",
+            "fam": "Back targeted sanctions that do not harm families."
+          }
+        },
+        {
+          "text": "Ease them to open negotiations.",
+          "effects": {
+            "DR": 10,
+            "ES": 5,
+            "JA": -10
+          },
+          "flags": [
+            "sanctions_ease"
+          ],
+          "result": "Talks become easier. So does the sense that pressure has no price.",
+          "byRole": {
+            "inv": "Accept easing of sanctions to open negotiations.",
+            "icc": "Accept easing, but not on accountability.",
+            "eu": "Ease sanctions to open negotiations.",
+            "nam": "Back easing sanctions to open negotiations.",
+            "hum": "Back easing that widens access.",
+            "osint": "Accept easing and keep documenting.",
+            "comp": "Prepare for sanctions easing.",
+            "fam": "Accept easing if it brings children home."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "tag": "Decision 10: the children",
+      "title": "The children",
+      "text": "Ukraine reports tens of thousands of children taken to Russia or Russian-controlled areas. Russia says it moved children for their protection. The ICC warrants concern the unlawful deportation and transfer of children. Ukraine's human rights commissioner has said returning children became easier after the warrants. Returns still depend on negotiations and the families' own efforts.",
+      "choices": [
+        {
+          "text": "Publicise cases and names to raise pressure.",
+          "effects": {
+            "IL": 10,
+            "DR": -10
+          },
+          "flags": [
+            "public_pressure_children"
+          ],
+          "result": "Pressure rises. So does the risk that children are hidden.",
+          "byRole": {
+            "inv": "Publicise the cases and names.",
+            "icc": "Support public pressure on the children's cases.",
+            "eu": "Publicise cases and names to raise pressure.",
+            "nam": "Support public attention to the children's cases.",
+            "hum": "Support public attention, while avoiding names.",
+            "osint": "Publish the verified cases and names.",
+            "comp": "Support public pressure on the companies involved.",
+            "fam": "Publicise your family's case and others."
+          }
+        },
+        {
+          "text": "Negotiate returns quietly through intermediaries.",
+          "effects": {
+            "RP": 10,
+            "JA": -5,
+            "IL": -5
+          },
+          "flags": [
+            "quiet_returns"
+          ],
+          "result": "Some children come home. The story is not told.",
+          "byRole": {
+            "inv": "Negotiate returns quietly through intermediaries.",
+            "icc": "Leave returns to quiet negotiation.",
+            "eu": "Support quiet returns through intermediaries.",
+            "nam": "Offer your good offices for quiet returns.",
+            "hum": "Negotiate returns quietly through intermediaries.",
+            "osint": "Hold the case details back to protect negotiations.",
+            "comp": "Stay out of returns.",
+            "fam": "Negotiate returns quietly through intermediaries."
+          }
+        },
+        {
+          "text": "Combine documentation for courts with case-by-case returns.",
+          "cost": 1,
+          "effects": {
+            "RP": 5,
+            "JA": 10
+          },
+          "flags": [
+            "children_dual_track"
+          ],
+          "result": "The slowest and most demanding approach, and the only one that does both jobs.",
+          "byRole": {
+            "inv": "Combine documentation for courts with case-by-case returns.",
+            "icc": "Document for court while supporting returns.",
+            "eu": "Fund both documentation and returns.",
+            "nam": "Back documentation and returns together.",
+            "hum": "Support returns and record them for courts.",
+            "osint": "Document each case for court and for returns.",
+            "comp": "Support both returns and documentation.",
+            "fam": "Combine documentation with case-by-case returns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "tag": "Decision 11: peace talks",
+      "title": "Peace talks",
+      "text": "As of December 2026, US-brokered talks restarted in October after a nine-month pause but have made little progress. Ukraine says it is ready for a ceasefire along the current front line with talks to follow, and refuses to recognise Russian control of its land. The Kremlin has rejected ceasefire offers, and Russian strikes on cities and energy infrastructure continue. A US official described the talks as not fruitful so far, while another was more optimistic. The question: can accountability be negotiated?",
+      "choices": [
+        {
+          "text": "No amnesty for core international crimes, even at the cost of a slower deal.",
+          "effects": {
+            "JA": 15,
+            "DR": -10,
+            "PS": 5
+          },
+          "flags": [
+            "no_amnesty"
+          ],
+          "result": "The principle holds and the deal gets harder.",
+          "byRole": {
+            "inv": "Insist there is no amnesty for core international crimes.",
+            "icc": "Insist that the warrants are not negotiable.",
+            "eu": "Insist on no amnesty, even at the cost of a slower deal.",
+            "nam": "Back no amnesty, but do not block a ceasefire.",
+            "hum": "Back no amnesty, but press for local ceasefires.",
+            "osint": "Insist that the records of crimes are preserved.",
+            "comp": "Plan for a slower deal.",
+            "fam": "Insist that returns and accountability come first."
+          }
+        },
+        {
+          "text": "Sequence it: ceasefire first, accountability later.",
+          "effects": {
+            "DR": 10,
+            "RP": 5,
+            "JA": -10
+          },
+          "flags": [
+            "sequence_justice"
+          ],
+          "result": "Fighting may stop sooner. Accountability depends on later political will.",
+          "byRole": {
+            "inv": "Accept a ceasefire first and accountability later.",
+            "icc": "Accept sequencing, while keeping the warrants.",
+            "eu": "Sequence it: ceasefire first, accountability later.",
+            "nam": "Back a ceasefire first.",
+            "hum": "Back a ceasefire first, to reach people.",
+            "osint": "Accept sequencing and keep documenting.",
+            "comp": "Plan for a ceasefire first.",
+            "fam": "Accept sequencing if children come home."
+          }
+        },
+        {
+          "text": "Trade accountability for security guarantees.",
+          "effects": {
+            "DR": 15,
+            "JA": -20,
+            "IL": -10
+          },
+          "flags": [
+            "trade_justice"
+          ],
+          "result": "A deal becomes possible. The cost is paid by those who were promised justice.",
+          "byRole": {
+            "inv": "Accept trading accountability for security guarantees.",
+            "icc": "Accept a deal that sets accountability aside.",
+            "eu": "Trade accountability for security guarantees.",
+            "nam": "Back a deal that sets accountability aside.",
+            "hum": "Back a deal that sets accountability aside, for access.",
+            "osint": "Accept the deal and archive what you have.",
+            "comp": "Prepare for sanctions relief in the deal.",
+            "fam": "Accept the deal if it returns children."
+          }
+        }
+      ],
+      "view": {
+        "inv": "A ceasefire without accountability would leave your files open and your authority questioned.",
+        "icc": "The Court's warrants are not up for negotiation, but others may try to trade them.",
+        "eu": "You back the talks and do not want to lose the principle.",
+        "nam": "You favour any end to the fighting. You also know peace without accountability does not last.",
+        "hum": "A ceasefire would let you reach people you cannot reach now.",
+        "osint": "Whatever is agreed, your records will outlast it.",
+        "comp": "A deal could ease or tighten sanctions. You plan for both.",
+        "fam": "A deal that does not return children would fail the families you represent."
+      }
+    },
+    {
+      "id": "s13",
+      "tag": "Decision 12: double standards",
+      "title": "The double-standards charge",
+      "text": "Several large states abstained or opposed key votes, and some argue that the West responds to some conflicts more forcefully than others. Supporters of the response say the Charter violation here was unusually clear. How do you respond?",
+      "choices": [
+        {
+          "text": "Acknowledge the inconsistency and press for consistent standards everywhere.",
+          "effects": {
+            "IL": 10,
+            "DR": 5,
+            "PI": -5
+          },
+          "flags": [
+            "consistency_pledge"
+          ],
+          "result": "Your credibility rises with sceptics. You have taken on a long obligation.",
+          "byRole": {
+            "inv": "Acknowledge inconsistency and press for consistent standards.",
+            "icc": "Acknowledge the charge and apply the same standards everywhere.",
+            "eu": "Acknowledge the inconsistency and press for consistent standards everywhere.",
+            "nam": "Say that the charge is fair and press for consistency.",
+            "hum": "Acknowledge the charge and ask for the same attention to every crisis.",
+            "osint": "Apply the same verification standard to every conflict.",
+            "comp": "Apply the same standards to every market.",
+            "fam": "Acknowledge the charge, and ask for children everywhere to be protected."
+          }
+        },
+        {
+          "text": "Reject the comparison.",
+          "effects": {
+            "PS": 5,
+            "IL": -10,
+            "DR": -10
+          },
+          "result": "Your base is satisfied and the sceptics are not.",
+          "byRole": {
+            "inv": "Say that each case stands on its own evidence.",
+            "icc": "Defend the Court's selection of cases.",
+            "eu": "Reject the comparison.",
+            "nam": "Dismiss the charge to please your partners.",
+            "hum": "Say that humanitarian response should not be compared.",
+            "osint": "Say that the evidence stands on its own.",
+            "comp": "Say that rules are rules.",
+            "fam": "Say that these children's case stands on its own."
+          }
+        },
+        {
+          "text": "Offer concrete partnership: shared mechanisms and funding for other crises.",
+          "effects": {
+            "DR": 10,
+            "ES": -5,
+            "IL": 5
+          },
+          "result": "Words become commitments. The commitments have costs.",
+          "byRole": {
+            "inv": "Offer practical help to other crises.",
+            "icc": "Share your methods with other cases.",
+            "eu": "Offer concrete partnership: shared mechanisms and funding.",
+            "nam": "Ask for concrete partnership and shared mechanisms.",
+            "hum": "Offer concrete partnership to other crises.",
+            "osint": "Share your methods and tools with other crises.",
+            "comp": "Offer clear rules and training to partners.",
+            "fam": "Offer to share your methods with other families."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "tag": "Final decision",
+      "title": "Your last move",
+      "text": "Every role has a final move tied to its work. Choose which you will stand behind.",
+      "choices": [
+        {
+          "text": "Take the first route for your role.",
+          "byRole": {
+            "inv": "Prioritise national prosecutions.",
+            "icc": "Press for additional warrants.",
+            "eu": "Keep full pressure on sanctions.",
+            "nam": "Sponsor a new General Assembly text.",
+            "hum": "Push for local ceasefires and aid corridors.",
+            "osint": "Release a major verified dataset.",
+            "comp": "Exit the market.",
+            "fam": "Support a negotiated returns mechanism."
+          },
+          "effects": {
+            "JA": 5,
+            "IL": 5
+          },
+          "flags": [
+            "final_a"
+          ],
+          "result": "You commit to the harder, more visible route."
+        },
+        {
+          "text": "Take the second route for your role.",
+          "byRole": {
+            "inv": "Hand evidence to the tribunal.",
+            "icc": "Consolidate the current cases.",
+            "eu": "Back sanctions relief tied to compliance.",
+            "nam": "Back a mediation initiative.",
+            "hum": "Push for long-term recovery funding.",
+            "osint": "Hold the dataset for court use.",
+            "comp": "Stay under strict controls.",
+            "fam": "Demand returns before any peace deal."
+          },
+          "effects": {
+            "DR": 5,
+            "RP": 5
+          },
+          "flags": [
+            "final_b"
+          ],
+          "result": "You commit to the quieter, longer route."
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "title": "Peace Without Accountability",
+      "text": "A settlement was reached. Accountability was set aside, and the people it was promised to were not asked.",
+      "cond": {
+        "all": [
+          "trade_justice"
+        ]
+      }
+    },
+    {
+      "title": "Peace Without Accountability",
+      "text": "Accountability was put off until after the ceasefire, and the later never came.",
+      "cond": {
+        "all": [
+          "sequence_justice"
+        ],
+        "ind": {
+          "JA": "<40"
+        }
+      }
+    },
+    {
+      "title": "Fractured Coalition",
+      "text": "The fight over frozen assets split your allies and weakened every track at once.",
+      "cond": {
+        "all": [
+          "assets_repurposed"
+        ],
+        "ind": {
+          "DR": "<=35"
+        }
+      }
+    },
+    {
+      "title": "Fractured Coalition",
+      "text": "You prosecuted loudly and found that you were doing it alone.",
+      "cond": {
+        "all": [
+          "c_iso"
+        ]
+      }
+    },
+    {
+      "title": "Justice on Paper",
+      "text": "Courts, a tribunal and a claims commission exist. The arrests and the money lag behind them.",
+      "cond": {
+        "ind": {
+          "JA": ">=60",
+          "DR": "<50"
+        }
+      }
+    },
+    {
+      "title": "The Long Ledger",
+      "text": "Slow progress on several tracks at once: courts, compensation and children's returns. None is finished, and all are moving.",
+      "cond": {
+        "any": [
+          "children_dual_track",
+          "icj_track"
+        ],
+        "ind": {
+          "JA": ">=55",
+          "DR": ">=45"
+        }
+      }
+    },
+    {
+      "title": "Stalemate of Institutions",
+      "text": "Institutions did part of what they could, and power did the rest. The war goes on.",
+      "cond": null
+    }
+  ],
+  "mirrors": [
+    [
+      "Security Council (Scene 2)",
+      "Draft failed on 25 Feb 2022: 11 for, 1 against (veto), 3 abstentions",
+      "A permanent member can block action on its own conduct."
+    ],
+    [
+      "General Assembly (Scene 3)",
+      "ES-11/1 passed 141-5-35; Russia suspended from the Human Rights Council 93-24-58",
+      "Symbolic and political weight, with no binding enforcement."
+    ],
+    [
+      "ICC (Scenes 5 and 6)",
+      "Investigation opened 2 Mar 2022; warrants since Mar 2023; none executed",
+      "Depends on states to arrest, and Russia rejects jurisdiction."
+    ],
+    [
+      "Aggression (Scene 7)",
+      "Special Tribunal agreed through the Council of Europe in 2025; still being set up in 2026",
+      "Gaps in existing jurisdiction."
+    ],
+    [
+      "ICJ (Scene 8)",
+      "Narrow findings in Jan 2024; genocide case pending; counter-claims admitted Dec 2025",
+      "Slow and treaty-specific."
+    ],
+    [
+      "Compensation (Scene 9)",
+      "Register of Damage and Claims Commission set up; funding undecided",
+      "Legal and financial risk of using assets."
+    ],
+    [
+      "Peace talks (Scene 12)",
+      "Talks resumed Oct 2026 with no breakthrough as of 1 Dec 2026",
+      "Peace and accountability can conflict."
+    ]
+  ],
+  "prompts": [
+    "To what extent can international institutions hold great powers accountable?",
+    "Evaluate the claim that peace and justice are in tension, using this case.",
+    "Discuss whether the response to this war shows consistency or selectivity in the application of human rights norms."
+  ]
+}
