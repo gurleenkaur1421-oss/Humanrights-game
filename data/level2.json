@@ -1,0 +1,918 @@
+{
+  "title": "The Exodus Files",
+  "pc": 3,
+  "intro": "The Rohingya crisis, based on the real timeline. Roles are types of people, not real individuals, and no one plays a perpetrator. Content note: this level deals with mass displacement and violence against a real community. It describes events at the level of legal findings. You can skip any scene. Facts are accurate as of 30 November 2026.",
+  "indicators": [
+    {
+      "k": "RP",
+      "n": "Rights Protection"
+    },
+    {
+      "k": "IL",
+      "n": "International Legitimacy"
+    },
+    {
+      "k": "CT",
+      "n": "Community Trust"
+    },
+    {
+      "k": "DL",
+      "n": "Diplomatic Leverage"
+    },
+    {
+      "k": "RC",
+      "n": "Resource Capacity"
+    }
+  ],
+  "roles": [
+    {
+      "id": "unhcr",
+      "name": "UNHCR field officer",
+      "desc": "You register, shelter and advocate for non-refoulement. You cannot set Bangladesh's policy or stop forced returns by yourself.",
+      "goals": [
+        "RP",
+        "CT"
+      ]
+    },
+    {
+      "id": "bd",
+      "name": "Bangladesh government official",
+      "desc": "You set border, camp and repatriation policy. You cannot control Myanmar or fund the response alone.",
+      "goals": [
+        "DL",
+        "RC"
+      ]
+    },
+    {
+      "id": "sc",
+      "name": "Security Council diplomat",
+      "desc": "You can draft, negotiate, support or veto. You cannot act without agreement among the permanent members.",
+      "goals": [
+        "IL",
+        "DL"
+      ]
+    },
+    {
+      "id": "ngo",
+      "name": "Human rights NGO researcher",
+      "desc": "You document, publish and brief UN bodies. You cannot compel anyone.",
+      "goals": [
+        "RP",
+        "IL"
+      ]
+    },
+    {
+      "id": "jrn",
+      "name": "Journalist",
+      "desc": "You investigate and publish. Access to Rakhine is restricted and sources need protecting.",
+      "goals": [
+        "IL",
+        "CT"
+      ]
+    },
+    {
+      "id": "org",
+      "name": "Rohingya community organiser",
+      "desc": "You document testimony, organise and advocate from the camps. You cannot safely return or hold state power.",
+      "goals": [
+        "CT",
+        "RP"
+      ]
+    }
+  ],
+  "collapse": [
+    {
+      "id": "trust",
+      "title": "Camp trust collapses",
+      "text": "Repeated pressure toward return has broken faith between the camps and the institutions meant to protect them.",
+      "ind": {
+        "CT": "<=20"
+      },
+      "effects": {
+        "RP": -10,
+        "IL": -5
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "tag": "Real",
+      "title": "A people without a country",
+      "text": "For decades the Rohingya of Rakhine State have been denied recognition as citizens. Myanmar's 1982 Citizenship Law and later practice left most of them stateless, with limits on movement, education and work. The government has refused to recognise the name Rohingya."
+    },
+    {
+      "id": "s2",
+      "tag": "Real",
+      "title": "August 2017",
+      "text": "On 25 August 2017, insurgent attacks on security posts were followed by large military operations in northern Rakhine. Within weeks hundreds of thousands of Rohingya crossed into Bangladesh. By November more than 600,000 had fled, and later estimates exceed 700,000.",
+      "byRole": {
+        "unhcr": "On 25 August 2017, attacks on security posts were followed by large military operations in northern Rakhine. Your Cox's Bazar surge plan was built for thousands, not hundreds of thousands. By November more than 600,000 had crossed.",
+        "bd": "On 25 August 2017, attacks on security posts were followed by large military operations in northern Rakhine. Border officials ask for orders as people arrive in their hundreds of thousands.",
+        "sc": "On 25 August 2017, attacks on security posts were followed by large military operations in northern Rakhine. Capitals call for an emergency briefing as hundreds of thousands cross into Bangladesh.",
+        "ngo": "On 25 August 2017, attacks on security posts were followed by large military operations in northern Rakhine. Satellite images and first testimonies arrive on your desk.",
+        "jrn": "On 25 August 2017, attacks on security posts were followed by large military operations in northern Rakhine. You are on the road to the border crossing, and people are walking past you.",
+        "org": "On 25 August 2017, attacks on security posts were followed by large military operations in northern Rakhine. You are walking with your family. Your first decision is what to carry."
+      },
+      "choices": [
+        {
+          "text": "Document first: record names, places and dates.",
+          "effects": {
+            "RP": 5,
+            "CT": 5
+          },
+          "flags": [
+            "documentation_early"
+          ],
+          "result": "Your records will matter years later.",
+          "byRole": {
+            "unhcr": "Register people and record their accounts first.",
+            "bd": "Record arrivals and their accounts at the border first.",
+            "sc": "Ask that documentation of events be prioritised.",
+            "ngo": "Record testimony and locations first.",
+            "jrn": "Collect eyewitness accounts first.",
+            "org": "Write down names and what happened, for your family and others."
+          }
+        },
+        {
+          "text": "Protect first: put shelter, food and safety ahead of everything else.",
+          "effects": {
+            "RP": 5,
+            "RC": -5
+          },
+          "result": "Lives are protected now. The record will have gaps.",
+          "byRole": {
+            "unhcr": "Put shelter, food and safety first.",
+            "bd": "Open the border and put shelter and safety first.",
+            "sc": "Press for humanitarian access and protection first.",
+            "ngo": "Refer people to protection services before interviewing them.",
+            "jrn": "Help people reach aid before you interview them.",
+            "org": "Get your family to safety and help others do the same."
+          }
+        },
+        {
+          "text": "Amplify first: go public to draw attention.",
+          "effects": {
+            "IL": 5,
+            "DL": 5
+          },
+          "result": "Attention builds quickly, and so do expectations.",
+          "byRole": {
+            "unhcr": "Go public with the scale of the emergency.",
+            "bd": "Appeal publicly for international help.",
+            "sc": "Call an emergency briefing to draw attention.",
+            "ngo": "Publish early findings to draw attention.",
+            "jrn": "File the story now and push it to every outlet.",
+            "org": "Speak to the press and to visitors in the camps."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "tag": "Real, simplified",
+      "title": "Cox's Bazar",
+      "text": "Bangladesh now hosts close to a million Rohingya in some of the world's largest refugee settlements. Bangladesh has kept the border open but restricts freedom of movement and access to livelihoods. Camps are crowded and funding is uneven.",
+      "choices": [
+        {
+          "text": "Concentrate on emergency services: food, water and health.",
+          "effects": {
+            "RP": 5,
+            "RC": -10
+          },
+          "result": "Basic needs are met. Everything else waits.",
+          "byRole": {
+            "unhcr": "Concentrate on food, water and health.",
+            "bd": "Direct limited resources to emergency services.",
+            "sc": "Back emergency funding appeals.",
+            "ngo": "Monitor emergency services and report the gaps.",
+            "jrn": "Report on conditions and gaps in emergency services.",
+            "org": "Organise volunteers for food, water and health."
+          }
+        },
+        {
+          "text": "Push for schools and livelihoods too.",
+          "effects": {
+            "RP": 10,
+            "RC": -15,
+            "CT": 5
+          },
+          "result": "Progress is slower and some donors hesitate.",
+          "byRole": {
+            "unhcr": "Press for schools and livelihoods as well.",
+            "bd": "Open schools and livelihoods despite the cost.",
+            "sc": "Push donors to fund education and livelihoods.",
+            "ngo": "Press for education and work rights, not only aid.",
+            "jrn": "Report on children without schools and families without work.",
+            "org": "Organise classes and work among the families."
+          }
+        },
+        {
+          "text": "Prioritise registration and legal identity.",
+          "effects": {
+            "RP": 5,
+            "DL": 5
+          },
+          "flags": [
+            "identity_priority"
+          ],
+          "result": "Registration later helps both accountability and return planning.",
+          "byRole": {
+            "unhcr": "Prioritise registration and legal identity.",
+            "bd": "Prioritise registration and identity documents.",
+            "sc": "Back registration as the base for later accountability.",
+            "ngo": "Press for registration, since it supports later cases.",
+            "jrn": "Report on who is counted and who is not.",
+            "org": "Make sure your community is registered."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "tag": "Decision: Security Council",
+      "title": "The blocked resolution",
+      "text": "In March 2017 the Council could not agree even a short statement on Rakhine, because China, backed by Russia, blocked it. After August, the UK and France drafted a resolution. China and Russia would not support it, so the text was weakened into a presidential statement, adopted unanimously on 6 November 2017. A presidential statement is part of the Council's record but is not legally binding like a resolution. The veto can work before a vote is ever held.",
+      "mirror": "No binding Council resolution on the 2017 crisis was adopted. Reports describe China privately threatening a veto against any text authorising international action.",
+      "choices": [
+        {
+          "text": "Push for a binding resolution and force a vote, putting positions on the record.",
+          "effects": {
+            "IL": 10,
+            "DL": -10
+          },
+          "flags": [
+            "positions_on_record"
+          ],
+          "result": "Every government's position is public. Myanmar hardens. A failed vote can also be read as the Council's incapacity.",
+          "byRole": {
+            "unhcr": "Back a binding resolution, even if it fails.",
+            "bd": "Press the Council to vote on a binding text.",
+            "sc": "Call the vote and put every position on the record.",
+            "ngo": "Publish a list of how each member would vote.",
+            "jrn": "Report on every government's position as it votes.",
+            "org": "Ask visiting delegations to support a binding text."
+          }
+        },
+        {
+          "text": "Accept the presidential statement as the achievable outcome.",
+          "effects": {
+            "DL": 10,
+            "RP": -5
+          },
+          "flags": [
+            "weak_statement"
+          ],
+          "result": "The statement is adopted. Myanmar's government criticises even this.",
+          "byRole": {
+            "unhcr": "Welcome the presidential statement as a start.",
+            "bd": "Accept the presidential statement as achievable.",
+            "sc": "Accept the presidential statement as the achievable outcome.",
+            "ngo": "Use the presidential statement as a hook for further work.",
+            "jrn": "Report the statement and its limits.",
+            "org": "Accept that the Council will say little."
+          }
+        },
+        {
+          "text": "Shift to other venues: the Human Rights Council and evidence-gathering.",
+          "effects": {
+            "IL": 5,
+            "RP": 5,
+            "DL": -5
+          },
+          "flags": [
+            "venue_shift"
+          ],
+          "result": "The work moves where no veto applies, and where decisions are weaker.",
+          "byRole": {
+            "unhcr": "Shift attention to the Human Rights Council and evidence-gathering.",
+            "bd": "Turn to other bodies and regional partners.",
+            "sc": "Move the work to the Human Rights Council.",
+            "ngo": "Shift to the Human Rights Council and evidence-gathering.",
+            "jrn": "Follow the Human Rights Council and evidence stories instead.",
+            "org": "Focus on documenting for later courts."
+          }
+        }
+      ],
+      "view": {
+        "unhcr": "You cannot vote, but you brief the Council. Your numbers are the strongest argument for urgency.",
+        "bd": "You ask the Council to act, and you know your border cannot wait for it.",
+        "sc": "You hold a vote. China and Russia have made clear that a binding text will not pass.",
+        "ngo": "Your evidence goes to every delegation. You cannot make any of them vote.",
+        "jrn": "You report the Council's failure as it happens. Readers will ask who blocked what.",
+        "org": "You watch the Council from the camps. Nothing it decides will reach you quickly."
+      }
+    },
+    {
+      "id": "s5",
+      "tag": "Decision: Fact-finding",
+      "title": "The fact-finders",
+      "text": "The Human Rights Council created an independent fact-finding mission in March 2017. Myanmar refused it access. Its 2018 report found that the crimes in Rakhine warranted criminal investigation, pointed to genocidal intent, and named the commander-in-chief and five other generals as priorities. It recommended an ICC referral, which for a non-party state only the Security Council can make.",
+      "mirror": "The fact-finding mission's report was published on 27 August 2018. No Security Council referral followed.",
+      "choices": [
+        {
+          "text": "Lobby for an ICC referral at the Council.",
+          "effects": {
+            "IL": 5,
+            "DL": -5
+          },
+          "flags": [
+            "referral_pushed"
+          ],
+          "result": "It will almost certainly stall, for the reasons you saw in the last scene.",
+          "byRole": {
+            "unhcr": "Back calls for an ICC referral.",
+            "bd": "Back the call for an ICC referral at the Council.",
+            "sc": "Lobby for an ICC referral at the Council.",
+            "ngo": "Lobby for an ICC referral.",
+            "jrn": "Report on the push for an ICC referral.",
+            "org": "Call publicly for an ICC referral."
+          }
+        },
+        {
+          "text": "Feed the evidence to every court that could take a case.",
+          "effects": {
+            "RP": 5,
+            "IL": 5
+          },
+          "flags": [
+            "multi_forum_strategy"
+          ],
+          "result": "A slow strategy, but one that does not depend on a single veto.",
+          "byRole": {
+            "unhcr": "Share what you can with any court that can use it.",
+            "bd": "Support every court that could take a case.",
+            "sc": "Back every forum that could take a case.",
+            "ngo": "Give the evidence to every court that could use it.",
+            "jrn": "Pass your verified material to any court or inquiry that asks.",
+            "org": "Give your testimony to any court that can use it."
+          }
+        },
+        {
+          "text": "Use the report publicly for sanctions and pressure.",
+          "effects": {
+            "IL": 10,
+            "DL": -10,
+            "CT": 5
+          },
+          "flags": [
+            "pressure_strategy"
+          ],
+          "result": "Pressure grows. So do the diplomatic costs.",
+          "byRole": {
+            "unhcr": "Support public pressure while keeping your humanitarian neutrality.",
+            "bd": "Support public pressure and sanctions.",
+            "sc": "Push sanctions and pressure on named officials.",
+            "ngo": "Use the report publicly for sanctions and pressure.",
+            "jrn": "Lead with the report's findings to build public pressure.",
+            "org": "Call publicly for sanctions on those named."
+          }
+        }
+      ],
+      "view": {
+        "unhcr": "The report names specific officials. You must protect your access to the camps while it circulates.",
+        "bd": "The report strengthens your case for international help, and hardens Myanmar's response.",
+        "sc": "A referral to the ICC is now on your desk, and you know what the veto means for it.",
+        "ngo": "This is your kind of evidence. You decide which courts get it.",
+        "jrn": "You can report the findings. Myanmar denied the mission access, and you must say so.",
+        "org": "Testimony from your community is in the report. You decide whether more will be shared."
+      }
+    },
+    {
+      "id": "s6",
+      "tag": "Decision: Return deal, round 1",
+      "title": "The return deal (November 2018)",
+      "text": "On 23 November 2017, Bangladesh and Myanmar agreed that Rohingya would return voluntarily, safely and with dignity. UNHCR and Bangladesh signed a complementary arrangement in April 2018. In November 2018 about 2,200 people were verified by Myanmar. UNHCR and rights groups objected that conditions were not safe. Refugees protested in the camps and no families agreed to go.",
+      "choices": [
+        {
+          "text": "Support the return process as designed.",
+          "effects": {
+            "DL": 10,
+            "RP": -10,
+            "CT": -15
+          },
+          "flags": [
+            "forced_return_risk"
+          ],
+          "result": "Trust in the process falls, and so does trust in you.",
+          "byRole": {
+            "unhcr": "Support the return process as designed.",
+            "bd": "Proceed with the return process as designed.",
+            "sc": "Welcome the return process as designed.",
+            "ngo": "Accept the return process as designed.",
+            "jrn": "Report the return process on its own terms.",
+            "org": "Take part in the return process as designed."
+          }
+        },
+        {
+          "text": "Condition any return on guarantees: citizenship, safety, return to original land, freedom of movement.",
+          "effects": {
+            "RP": 10,
+            "CT": 10,
+            "DL": -10
+          },
+          "flags": [
+            "conditions_first"
+          ],
+          "result": "The guarantees are not on offer, so the process stalls.",
+          "byRole": {
+            "unhcr": "Condition any return on guarantees: citizenship, safety, return to original land, freedom of movement.",
+            "bd": "Insist on guarantees before any return.",
+            "sc": "Back conditions: citizenship, safety, return to original land.",
+            "ngo": "Publish the guarantees that would make return safe.",
+            "jrn": "Report on whether the guarantees exist.",
+            "org": "Refuse to take part until the guarantees are in place."
+          }
+        },
+        {
+          "text": "Facilitate informed, individual choice, including the right to refuse.",
+          "effects": {
+            "RP": 5,
+            "CT": 10,
+            "RC": -5
+          },
+          "flags": [
+            "informed_choice"
+          ],
+          "result": "Refugees decide for themselves. Few choose to go.",
+          "byRole": {
+            "unhcr": "Support informed, individual choice, including the right to refuse.",
+            "bd": "Allow refugees to decide for themselves, one by one.",
+            "sc": "Back informed, individual choice.",
+            "ngo": "Press for informed, individual choice.",
+            "jrn": "Report on how refugees are being asked to choose.",
+            "org": "Help families make their own informed decision."
+          }
+        }
+      ],
+      "view": {
+        "unhcr": "You are asked to endorse a return you have not been able to monitor. Your signature carries weight.",
+        "bd": "Your public wants the burden eased. Your partners say conditions in Rakhine are unsafe.",
+        "sc": "The deal came out of bilateral talks you were not part of. You can welcome it or question it.",
+        "ngo": "You can publish what the verified lists really mean and what people in the camps are saying.",
+        "jrn": "Buses arrive and no one boards. That image is the story, and you must explain it.",
+        "org": "People in your block ask you whether to go. You cannot promise them safety."
+      }
+    },
+    {
+      "id": "s6b",
+      "tag": "Decision: Return deal, round 2",
+      "title": "The return deal (August 2019)",
+      "text": "In August 2019 Myanmar cleared about 3,450 people from a list of more than 22,000. Buses arrived. No one boarded. Human Rights Watch has reported that China brokered the agreement and that Bangladesh acted under pressure.",
+      "choices": [
+        {
+          "text": "Support the return process again.",
+          "effects": {
+            "DL": 10,
+            "RP": -10,
+            "CT": -15
+          },
+          "flags": [
+            "forced_return_risk",
+            "forced_return_risk_2"
+          ],
+          "result": "A second round of pressure on people who have already said no.",
+          "byRole": {
+            "unhcr": "Support the return process again.",
+            "bd": "Proceed with the return process again.",
+            "sc": "Welcome the return process again.",
+            "ngo": "Accept the return process again.",
+            "jrn": "Report the return process on its own terms again.",
+            "org": "Take part in the return process again."
+          }
+        },
+        {
+          "text": "Hold to conditions.",
+          "effects": {
+            "RP": 10,
+            "CT": 10,
+            "DL": -10
+          },
+          "flags": [
+            "conditions_first"
+          ],
+          "result": "You keep faith with the camps, at a diplomatic cost.",
+          "byRole": {
+            "unhcr": "Hold to the conditions.",
+            "bd": "Hold to your guarantees.",
+            "sc": "Hold the line on conditions.",
+            "ngo": "Keep publishing the guarantees that are missing.",
+            "jrn": "Keep reporting on whether the guarantees exist.",
+            "org": "Keep refusing until the guarantees are in place."
+          }
+        },
+        {
+          "text": "Back informed, individual choice again.",
+          "effects": {
+            "RP": 5,
+            "CT": 10,
+            "RC": -5
+          },
+          "flags": [
+            "informed_choice"
+          ],
+          "result": "Choice remains with the individual. Returns remain close to zero.",
+          "byRole": {
+            "unhcr": "Back informed, individual choice again.",
+            "bd": "Allow refugees to decide for themselves again.",
+            "sc": "Back informed, individual choice again.",
+            "ngo": "Keep pressing for informed, individual choice.",
+            "jrn": "Keep reporting on how refugees are asked to choose.",
+            "org": "Keep helping families decide for themselves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "tag": "Decision: ICC",
+      "title": "The Bangladesh route to the ICC",
+      "text": "Myanmar is not a party to the ICC, but Bangladesh is. Judges authorised an investigation in November 2019 because deportation across the border involved a state party. It focuses on crimes against humanity such as deportation and persecution. A prosecutor can open the process but cannot arrest anyone alone. The Court relies on states.",
+      "mirror": "The ICC Prosecutor applied in November 2024 for an arrest warrant for Min Aung Hlaing. As of late November 2026, no public decision from the judges had been found.",
+      "choices": [
+        {
+          "text": "Cooperate fully: facilitate access, share information, give evidence.",
+          "effects": {
+            "RP": 5,
+            "IL": 10,
+            "DL": -5
+          },
+          "flags": [
+            "icc_cooperation"
+          ],
+          "result": "The Court has what it needs from you, and Myanmar notes who helped.",
+          "byRole": {
+            "unhcr": "Share what you can, within your protection role.",
+            "bd": "Facilitate the Court's access and give evidence.",
+            "sc": "Back full cooperation with the Court.",
+            "ngo": "Give evidence and support the Court openly.",
+            "jrn": "Support the Court by sharing verified material.",
+            "org": "Give your testimony to the Court."
+          }
+        },
+        {
+          "text": "Cooperate quietly while return talks continue.",
+          "effects": {
+            "DL": 5,
+            "IL": 5,
+            "CT": -5
+          },
+          "result": "You keep both doors open. Some in the camps feel you are hedging.",
+          "byRole": {
+            "unhcr": "Cooperate quietly, to protect your access.",
+            "bd": "Cooperate quietly while return talks continue.",
+            "sc": "Support the Court quietly.",
+            "ngo": "Cooperate quietly while managing risks.",
+            "jrn": "Cover the Court's work without taking sides.",
+            "org": "Give testimony privately, with protection."
+          }
+        },
+        {
+          "text": "Stay out to protect other priorities.",
+          "effects": {
+            "DL": 10,
+            "IL": -10,
+            "RP": -5
+          },
+          "flags": [
+            "icc_distance"
+          ],
+          "result": "You protect your priorities. The Court proceeds without you.",
+          "byRole": {
+            "unhcr": "Stay out of the Court's work.",
+            "bd": "Stay out to protect other priorities.",
+            "sc": "Keep your distance from the Court.",
+            "ngo": "Stay out and focus on other work.",
+            "jrn": "Leave the Court story to others.",
+            "org": "Decline to testify."
+          }
+        }
+      ],
+      "view": {
+        "unhcr": "You cannot act as a witness without risking your protection role. You decide what you can share.",
+        "bd": "The Court's jurisdiction rests on your membership. How you cooperate shapes the case and your relations with Myanmar.",
+        "sc": "You have no vote on the ICC. You can shape the political climate around it.",
+        "ngo": "The Court needs evidence. You can supply it, and say what the process realistically offers.",
+        "jrn": "You can report on the Court's slow progress and its limits.",
+        "org": "Your community's testimony is what the Court needs. Giving it carries personal risk."
+      }
+    },
+    {
+      "id": "s8",
+      "tag": "Decision: ICJ",
+      "title": "A third state sues",
+      "text": "In 2019 The Gambia, with no direct link to the events, filed a case at the ICJ under the Genocide Convention. In January 2020 the Court unanimously ordered provisional measures. In July 2022 it rejected Myanmar's objections to jurisdiction. Eleven states later intervened. Hearings on the merits ran in January 2026.",
+      "choices": [
+        {
+          "text": "Back the case publicly with evidence, testimony or diplomatic support.",
+          "effects": {
+            "IL": 10,
+            "DL": -5
+          },
+          "flags": [
+            "icj_support"
+          ],
+          "result": "The case gains weight. Myanmar's reaction hardens.",
+          "byRole": {
+            "unhcr": "Support the case by sharing what you have seen.",
+            "bd": "Back The Gambia's case publicly.",
+            "sc": "Back the case with diplomatic support.",
+            "ngo": "Supply evidence and back the case publicly.",
+            "jrn": "Report the case closely and openly.",
+            "org": "Speak out for the case."
+          }
+        },
+        {
+          "text": "Wait for the outcome while managing day-to-day work.",
+          "effects": {
+            "RC": 5,
+            "IL": -5
+          },
+          "result": "You protect your resources and lose some standing.",
+          "byRole": {
+            "unhcr": "Keep to your day-to-day work while the case proceeds.",
+            "bd": "Wait for the outcome and manage day-to-day work.",
+            "sc": "Wait for the outcome.",
+            "ngo": "Wait for the outcome while doing other work.",
+            "jrn": "Cover the case only at key moments.",
+            "org": "Wait for the outcome and focus on daily life."
+          }
+        },
+        {
+          "text": "Push for accountability on several tracks: ICJ, ICC and national courts.",
+          "effects": {
+            "RP": 5,
+            "IL": 10,
+            "RC": -10
+          },
+          "flags": [
+            "multi_track"
+          ],
+          "result": "A broad strategy that costs time and money.",
+          "byRole": {
+            "unhcr": "Support accountability on several tracks.",
+            "bd": "Back the ICJ, the ICC and national courts together.",
+            "sc": "Push for accountability on several tracks.",
+            "ngo": "Pursue the ICJ, the ICC and national courts together.",
+            "jrn": "Report on all the tracks together.",
+            "org": "Support every route to accountability."
+          }
+        }
+      ],
+      "view": {
+        "unhcr": "State-versus-state litigation is not your venue. You help by being clear about what you have seen.",
+        "bd": "A third state is doing what you could not easily do. Backing it has diplomatic costs.",
+        "sc": "Eleven states intervene and you must decide whether yours is one of them.",
+        "ngo": "The Gambia needs evidence. You have it, and you must decide how to present it.",
+        "jrn": "A small country is taking a state to the world court. That is a story and a lesson.",
+        "org": "A court far away may rule on your family's suffering. What do you expect from it?"
+      }
+    },
+    {
+      "id": "s9",
+      "tag": "Decision: Politics",
+      "title": "The coup and the new presidency",
+      "text": "In February 2021 the military overthrew Myanmar's elected civilian government. The Council later adopted another presidential statement. After elections in December 2025 and January 2026 that Human Rights Watch calls fraudulent, the former commander-in-chief became president in April 2026.",
+      "choices": [
+        {
+          "text": "Engage with the new authorities to keep access and return talks open.",
+          "effects": {
+            "DL": 10,
+            "IL": -10,
+            "RP": -5
+          },
+          "flags": [
+            "engagement"
+          ],
+          "result": "Channels stay open. So does the criticism that you are legitimising them.",
+          "byRole": {
+            "unhcr": "Engage with the new authorities to keep access.",
+            "bd": "Engage with the new authorities to keep return talks open.",
+            "sc": "Engage to keep humanitarian access and talks open.",
+            "ngo": "Engage with the authorities to keep access.",
+            "jrn": "Seek interviews and access from the new authorities.",
+            "org": "Accept contact with the new authorities."
+          }
+        },
+        {
+          "text": "Isolate them: refuse normalisation while accountability is pending.",
+          "effects": {
+            "IL": 10,
+            "DL": -10,
+            "RP": 5
+          },
+          "flags": [
+            "isolation"
+          ],
+          "result": "Your position is clear and your access shrinks.",
+          "byRole": {
+            "unhcr": "Refuse contact beyond what is essential.",
+            "bd": "Refuse to normalise relations while accountability is pending.",
+            "sc": "Isolate the new authorities.",
+            "ngo": "Press for isolation of the new authorities.",
+            "jrn": "Refuse to give the new authorities a platform.",
+            "org": "Refuse to deal with the new authorities."
+          }
+        },
+        {
+          "text": "Split the approach: humanitarian dealings only, no political recognition.",
+          "effects": {
+            "RP": 5,
+            "DL": 5,
+            "IL": 5,
+            "RC": -5
+          },
+          "result": "A narrow path that is hard to hold in practice.",
+          "byRole": {
+            "unhcr": "Deal only on humanitarian matters.",
+            "bd": "Deal on humanitarian matters only.",
+            "sc": "Humanitarian dealings only, no political recognition.",
+            "ngo": "Back humanitarian dealings but not political recognition.",
+            "jrn": "Report on both approaches and their results.",
+            "org": "Accept humanitarian dealings but not political recognition."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "tag": "Decision: Universal jurisdiction",
+      "title": "A court in Argentina",
+      "text": "In February 2025 a federal court in Argentina issued arrest warrants against 25 people, including the then-commander-in-chief, under universal jurisdiction, the principle that some crimes can be prosecuted anywhere. Warrants only matter if the person travels to a place where they can be arrested.",
+      "choices": [
+        {
+          "text": "Highlight the national-court route publicly.",
+          "effects": {
+            "IL": 5,
+            "RP": 5
+          },
+          "flags": [
+            "universal_jurisdiction_used"
+          ],
+          "result": "The route is more widely known, and so are its limits.",
+          "byRole": {
+            "unhcr": "Point to the Argentine case as one route to accountability.",
+            "bd": "Welcome the Argentine case publicly.",
+            "sc": "Highlight the national-court route.",
+            "ngo": "Highlight the Argentine case publicly.",
+            "jrn": "Report the Argentine case and its limits.",
+            "org": "Share news of the Argentine case in the camps."
+          }
+        },
+        {
+          "text": "Do not rely on it, since warrants matter only if the person travels.",
+          "effects": {},
+          "result": "You keep your resources for other tracks.",
+          "byRole": {
+            "unhcr": "Do not rely on it.",
+            "bd": "Do not rely on it.",
+            "sc": "Do not rely on it, since warrants matter only if the person travels.",
+            "ngo": "Treat it as symbolic.",
+            "jrn": "Treat it as a minor story.",
+            "org": "Do not expect much from it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "tag": "Real: final move",
+      "title": "Breaking: 19 November 2026",
+      "text": "The Hague. The International Court of Justice has found Myanmar responsible for genocide against the Rohingya. The vote was nine to six and the ruling cannot be appealed. The Court ordered measures including safe and voluntary return, family reunification and restitution of property and rights. Myanmar's government has called the ruling unfair and said it will reject measures it deems inappropriate. Choose how your role responds.",
+      "choices": [
+        {
+          "text": "Pursue the first option for your role.",
+          "byRole": {
+            "unhcr": "Plan a return that meets the Court's conditions.",
+            "bd": "Press for a UN-supervised return framework.",
+            "sc": "Seek Council follow-up on the judgment, expecting vetoes.",
+            "ngo": "Press the ICC for a decision on the pending warrant request.",
+            "jrn": "Investigate whether the orders are being complied with.",
+            "org": "Demand a seat in reparations and return planning."
+          },
+          "effects": {
+            "RP": 5,
+            "IL": 5
+          },
+          "flags": [
+            "reparations_track"
+          ],
+          "result": "You press the judgment's remedies. The outcome depends on a government that has rejected parts of it."
+        },
+        {
+          "text": "Pursue the second option for your role.",
+          "byRole": {
+            "unhcr": "Stay focused on protection in the camps.",
+            "bd": "Concentrate on resettlement and local integration.",
+            "sc": "Build a coalition for targeted sanctions outside the Council.",
+            "ngo": "Press for sanctions on named officials.",
+            "jrn": "Tell survivors' stories of what return would mean.",
+            "org": "Insist there is no return until citizenship and safety are guaranteed."
+          },
+          "effects": {
+            "CT": 5,
+            "DL": -5
+          },
+          "flags": [
+            "sanctions_track"
+          ],
+          "result": "You choose protection and pressure over process. The Court's remedies remain largely on paper."
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "title": "Law Without Force",
+      "text": "The legal path succeeded in principle, with a court judgment and several open files. Enforcement lags behind the law.",
+      "cond": {
+        "any": [
+          "multi_track",
+          "multi_forum_strategy"
+        ],
+        "ind": {
+          "RP": ">=60",
+          "DL": "<50"
+        }
+      }
+    },
+    {
+      "title": "The Quiet Compromise",
+      "text": "Access survived and relationships held. Accountability receded into the background.",
+      "cond": {
+        "all": [
+          "engagement"
+        ],
+        "ind": {
+          "DL": ">=50",
+          "RP": "<60"
+        }
+      }
+    },
+    {
+      "title": "Return Without Rights",
+      "text": "Pressure produced paper returns and a further loss of trust.",
+      "cond": {
+        "all": [
+          "forced_return_risk_2"
+        ]
+      }
+    },
+    {
+      "title": "Return Without Rights",
+      "text": "Camp trust has collapsed. Whatever the institutions offer, few believe it.",
+      "cond": {
+        "ind": {
+          "CT": "<30"
+        }
+      }
+    },
+    {
+      "title": "The Long Road",
+      "text": "Mixed outcomes. There were partial gains, unresolved questions and a long way still to go.",
+      "cond": null
+    }
+  ],
+  "mirrors": [
+    [
+      "Security Council (Scene 4)",
+      "No binding resolution; a presidential statement on 6 Nov 2017",
+      "Threatened veto and P5 interests."
+    ],
+    [
+      "ICC referral (Scene 5)",
+      "Fact-finders recommended referral; the Council did not act",
+      "Council deadlock."
+    ],
+    [
+      "Return deal (Scene 6)",
+      "Deal in Nov 2017; attempts in Nov 2018 and Aug 2019 failed",
+      "Safety, citizenship and trust."
+    ],
+    [
+      "ICC route (Scene 7)",
+      "Investigation opened Nov 2019 via Bangladesh; warrant request pending as of Nov 2026",
+      "Jurisdiction relies on a state party, and the Court has no police force."
+    ],
+    [
+      "Third-state case (Scene 8)",
+      "Filed 2019; judgment 19 Nov 2026",
+      "Slow, and compliance is contested."
+    ],
+    [
+      "Universal jurisdiction (Scene 10)",
+      "Argentine warrants, Feb 2025",
+      "Only useful if the person travels."
+    ],
+    [
+      "After the ruling (Scene 11)",
+      "Myanmar says it will reject measures it deems inappropriate",
+      "Sovereignty versus binding judgments."
+    ]
+  ],
+  "prompts": [
+    "To what extent are human rights universal in principle but selective in practice? Use this case.",
+    "Evaluate the effectiveness of international courts compared to political institutions in responding to mass atrocities.",
+    "Compare how the Myanmar government, a UN body and an NGO describe the same events. Which sources are most reliable, and why?"
+  ]
+}
